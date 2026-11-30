@@ -17,6 +17,7 @@
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![HTML5 Canvas](https://img.shields.io/badge/2D_Arcade_Engine-HTML5_Canvas-35874A?style=flat-square&logo=html5&logoColor=white)](#4-ecogame--catch-the-waste-game)
+[![Live Demo](https://img.shields.io/badge/Live_Website-eco--campus--uny.vercel.app-14532D?style=flat-square&logo=vercel&logoColor=white)](https://eco-campus-uny.vercel.app/)
 
 <br />
 
@@ -99,7 +100,16 @@ Permainan arcade edukasi 2D penuh yang dibangun dengan **HTML5 Canvas 2D** dan l
 - **Kontrol Multi-Perangkat:** Keyboard (`A/D` atau `◀/▶`, angka `1–4` untuk ganti kategori tempat sampah, `Esc/P` jeda) serta layar sentuh (*drag* langsung pada tempat sampah & tombol sentuh besar).
 - **Sistem Combo, Audio & Ulasan Kesalahan:** Combo `x1.5` (3 berturut-turut) dan `x2.0` (5 berturut-turut), efek suara synthesizer **Web Audio API**, 5 lencana pencapaian (*Achievements*), penyimpanan lokal (`localStorage`), dan kartu evaluasi **"Pelajari Kesalahanmu"** di akhir permainan.
 
-### 5. 📢 EcoCampaign — Aksi Nyata & Dokumentasi (`/kampanye`)
+### 5. 📸 EcoCampus Photo Booth v2.0 (`/game/photobooth`)
+Souvenir digital interaktif pameran proyek berbasis kamera browser (`navigator.mediaDevices.getUserMedia`) yang seluruh pemrosesannya berjalan **100% lokal di perangkat pengguna** (tanpa unggah ke server):
+- **3 Pilihan Template Frame Ultra-HD (`724 × 2172 px` → Output `1448 × 4344 px`):**
+  1. **FT UNY Classic:** Ilustrasi Gedung Fakultas Teknik UNY & 4 tempat sampah terpilah.
+  2. **Eco Explorer:** Nuansa hijau segar dengan stiker kamera, simbol daur ulang, dan tunas bumi.
+  3. **Campaign Notes:** Dilengkapi stiker catatan pesan kampanye (*"Kampus Bersih, Mahasiswa Peduli!"*, *"Pilah Sampah, Jaga Lingkungan!"*).
+- **Sesi 3 Pose Otomatis & Kualitas Kamera Studio:** Mendukung timer otomatis (`3 dtk`, `5 dtk`, `10 dtk`), tangkapan *Lossless PNG*, resolusi sensor 2K/1080p dengan *continuous autofocus*, serta algoritma *Studio Clarity Unsharp-Mask Enhancer*.
+- **5 Filter Warna Real-Time & Review Pose:** Filter `Normal`, `Warm`, `Vintage`, `Black & White`, dan `Soft Green`, fitur *Mirror*, *Retake* per foto, atur *Zoom/Pan*, unduh PNG HD / JPEG, serta *Web Share API*.
+
+### 6. 📢 EcoCampaign — Aksi Nyata & Dokumentasi (`/kampanye`)
 - **Pemutar Video Kampanye 16:9** dengan dukungan file MP4 lokal maupun sematan YouTube.
 - **Poster Kampanye Asli** dengan fitur *Lightbox* layar penuh, unduh gambar, dan bagikan tautan.
 - **3 Dokumentasi Pemasangan Papan Informasi Kampus (23 November 2026):**
