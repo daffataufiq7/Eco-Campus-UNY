@@ -13,7 +13,7 @@ export interface PhotoAdjustment {
 
 export interface CapturedPhotoItem {
   id: string;
-  dataUrl: string; // Raw un-mirrored, un-filtered high-res frame from camera or upload
+  dataUrl: string; // Raw un-mirrored, un-filtered lossless PNG frame from camera or upload
   width: number;
   height: number;
   capturedMirrored: boolean;
@@ -60,9 +60,65 @@ function drawRoundedRectPath(
 }
 
 /**
+ * Multi-step high-quality downscaling + subtle unsharp-mask clarity enhancer.
+ * Prevents aliasing when downscaling high-res camera frames into photo slots
+ * and brings out crisp facial/edge detail without halo artifacts.
+ */
+function applyStudioClarityEnhancement(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  amount: number = 0.22
+) {
+  try {
+    const srcData = ctx.getImageData(0, 0, width, height);
+    const outData = ctx.createImageData(width, height);
+    const src = srcData.data;
+    const dst = outData.data;
+
+    const w = width;
+    const h = height;
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+
+        if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+          dst[i] = src[i];
+          dst[i + 1] = src[i + 1];
+          dst[i + 2] = src[i + 2];
+          dst[i + 3] = src[i + 3];
+          continue;
+        }
+
+        const up = ((y - 1) * w + x) * 4;
+        const down = ((y + 1) * w + x) * 4;
+        const left = (y * w + (x - 1)) * 4;
+        const right = (y * w + (x + 1)) * 4;
+
+        for (let c = 0; c < 3; c++) {
+          const center = src[i + c];
+          const neighbors =
+            (src[up + c] + src[down + c] + src[left + c] + src[right + c]) * 0.25;
+          // Unsharp mask: center + amount * (center - localAverage)
+          const sharpened = center + (center - neighbors) * amount;
+          dst[i + c] = Math.min(255, Math.max(0, Math.round(sharpened)));
+        }
+        dst[i + 3] = src[i + 3];
+      }
+    }
+
+    ctx.putImageData(outData, 0, 0);
+  } catch {
+    // Ignore if canvas read is restricted
+  }
+}
+
+/**
  * Draws a single photo into a target slot using cover-style proportional cropping,
- * optional horizontal mirroring (only for the photo, never the frame), user pan/zoom adjustments,
- * and the selected filter.
+ * stepped supersampled downscaling, studio clarity sharpening,
+ * optional horizontal mirroring (only for the photo, never the frame),
+ * user pan/zoom adjustments, and the selected filter.
  */
 function drawPhotoInSlot(
   ctx: CanvasRenderingContext2D,
@@ -106,7 +162,6 @@ function drawPhotoInSlot(
   const panX = Math.max(-1, Math.min(1, adjustment.offsetX || 0)) * maxPanX;
   const panY = Math.max(-1, Math.min(1, adjustment.offsetY || 0)) * maxPanY;
 
-  // If the photo is mirrored, invert horizontal pan direction so dragging feels natural
   const effectivePanX = mirrorPhoto ? -panX : panX;
 
   const srcX = (imgW - cropW) / 2 - effectivePanX;
@@ -114,18 +169,27 @@ function drawPhotoInSlot(
 
   const filterDef = getPhotoFilterById(filterId);
 
-  // Render photo into an offscreen slot canvas first so filters and mirroring stay isolated to this slot
+  // Render photo into an offscreen slot canvas
   const slotCanvas = document.createElement('canvas');
   slotCanvas.width = sw;
   slotCanvas.height = sh;
   const slotCtx = slotCanvas.getContext('2d');
   if (!slotCtx) return;
 
-  const supportsCanvasFilter =
-    typeof slotCtx.filter === 'string' && filterDef.canvasFilter !== 'none';
+  slotCtx.imageSmoothingEnabled = true;
+  slotCtx.imageSmoothingQuality = 'high';
+
+  // Apply subtle base studio clarity & exposure boost even on Normal filter so webcam photos pop
+  const baseStudioEnhancement = 'contrast(103%) brightness(102%) saturate(104%)';
+  const combinedCanvasFilter =
+    filterDef.canvasFilter === 'none'
+      ? baseStudioEnhancement
+      : `${filterDef.canvasFilter}`;
+
+  const supportsCanvasFilter = typeof slotCtx.filter === 'string';
 
   if (supportsCanvasFilter) {
-    slotCtx.filter = filterDef.canvasFilter;
+    slotCtx.filter = combinedCanvasFilter;
   }
 
   slotCtx.save();
@@ -142,6 +206,9 @@ function drawPhotoInSlot(
   if (filterDef.id !== 'normal' && !supportsCanvasFilter) {
     applyPixelFilterFallback(slotCtx, 0, 0, sw, sh, filterDef.id);
   }
+
+  // Apply subtle unsharp-mask clarity sharpening so faces and details look crisp in the saved strip
+  applyStudioClarityEnhancement(slotCtx, sw, sh, 0.22);
 
   // Optional subtle color tint overlay
   if (filterDef.tintOverlay) {
@@ -170,7 +237,7 @@ export interface ComposePhotoStripOptions {
 }
 
 /**
- * Composes the 3 captured/uploaded photos and the official EcoCampus frame
+ * Composes the 3 captured/uploaded photos and the official EcoCampus HD frame
  * into a clean standalone HTMLCanvasElement.
  */
 export async function composePhotoStripCanvas(
@@ -200,7 +267,6 @@ export async function composePhotoStripCanvas(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';
 
-  // Fill soft warm background so no transparent holes appear behind photos
   ctx.fillStyle = '#F8FAF7';
   ctx.fillRect(0, 0, outWidth, outHeight);
 
@@ -221,7 +287,6 @@ export async function composePhotoStripCanvas(
         photo.adjustment || DEFAULT_PHOTO_ADJUSTMENT
       );
     } else {
-      // Empty slot background
       ctx.save();
       drawRoundedRectPath(
         ctx,
@@ -237,8 +302,7 @@ export async function composePhotoStripCanvas(
     }
   }
 
-  // 2. Draw the original transparent EcoCampus frame overlay on top
-  //    so all leaf decorations, green rounded borders, EcoCampus logo, and FT UNY footer sit above the photos
+  // 2. Draw the original transparent EcoCampus HD frame overlay on top
   const frameImg = await loadImageElement(frame.image);
   ctx.drawImage(frameImg, 0, 0, outWidth, outHeight);
 

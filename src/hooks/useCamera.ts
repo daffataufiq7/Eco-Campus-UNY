@@ -97,28 +97,90 @@ export function useCamera() {
           : selectedDeviceId;
 
       try {
+        // Request highest practical resolution (2K/1080p) with continuous autofocus, auto-exposure, and auto-white-balance
+        const baseHighQualityConstraints: MediaTrackConstraints = {
+          width: { min: 640, ideal: 2560, max: 3840 },
+          height: { min: 480, ideal: 1440, max: 2160 },
+          frameRate: { ideal: 30, max: 60 },
+        };
+
         const videoConstraints: MediaTrackConstraints = nextDeviceId
           ? {
+              ...baseHighQualityConstraints,
               deviceId: { exact: nextDeviceId },
-              width: { ideal: 1920 },
-              height: { ideal: 1080 },
             }
           : {
+              ...baseHighQualityConstraints,
               facingMode: { ideal: nextFacing },
-              width: { ideal: 1920 },
-              height: { ideal: 1080 },
             };
 
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: videoConstraints,
-          audio: false,
-        });
+        let stream: MediaStream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: videoConstraints,
+            audio: false,
+          });
+        } catch {
+          // Graceful fallback if device rejects min/max resolution bounds
+          const fallbackConstraints: MediaTrackConstraints = nextDeviceId
+            ? {
+                deviceId: { exact: nextDeviceId },
+                width: { ideal: 1920 },
+                height: { ideal: 1080 },
+              }
+            : {
+                facingMode: { ideal: nextFacing },
+                width: { ideal: 1920 },
+                height: { ideal: 1080 },
+              };
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: fallbackConstraints,
+            audio: false,
+          });
+        }
 
         streamRef.current = stream;
 
-        // Listen for unexpected camera disconnect
         const videoTrack = stream.getVideoTracks()[0];
         if (videoTrack) {
+          // Upgrade track to maximum supported hardware resolution & continuous focus/exposure if browser exposes capabilities
+          try {
+            const caps = (
+              videoTrack as MediaStreamTrack & {
+                getCapabilities?: () => Record<string, unknown>;
+              }
+            ).getCapabilities?.();
+
+            if (caps) {
+              const advanced: Record<string, unknown> = {};
+              if (
+                Array.isArray(caps.focusMode) &&
+                caps.focusMode.includes('continuous')
+              ) {
+                advanced.focusMode = 'continuous';
+              }
+              if (
+                Array.isArray(caps.exposureMode) &&
+                caps.exposureMode.includes('continuous')
+              ) {
+                advanced.exposureMode = 'continuous';
+              }
+              if (
+                Array.isArray(caps.whiteBalanceMode) &&
+                caps.whiteBalanceMode.includes('continuous')
+              ) {
+                advanced.whiteBalanceMode = 'continuous';
+              }
+              if (Object.keys(advanced).length > 0) {
+                await videoTrack.applyConstraints({
+                  advanced: [advanced as MediaTrackConstraintSet],
+                });
+              }
+            }
+          } catch {
+            // Ignore unsupported advanced hardware constraints
+          }
+
           videoTrack.onended = () => {
             setIsStreamActive(false);
             setCameraError({
@@ -136,7 +198,6 @@ export function useCamera() {
 
         setFacingMode(nextFacing);
         if (options?.targetFacingMode) {
-          // Default mirror enabled for front camera ('user'), disabled for rear camera ('environment')
           setMirrorEnabled(options.targetFacingMode === 'user');
         }
         if (nextDeviceId) {
@@ -207,7 +268,6 @@ export function useCamera() {
     [startCamera]
   );
 
-  // Attach active stream whenever videoRef mounts or re-mounts
   const attachVideoElement = useCallback((el: HTMLVideoElement | null) => {
     videoRef.current = el;
     if (el && streamRef.current && el.srcObject !== streamRef.current) {
@@ -216,7 +276,6 @@ export function useCamera() {
     }
   }, []);
 
-  // Ensure tracks are always stopped on unmount
   useEffect(() => {
     return () => {
       if (streamRef.current) {

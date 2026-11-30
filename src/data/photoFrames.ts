@@ -30,7 +30,7 @@ export const PHOTO_FRAMES: PhotoFrameConfig[] = [
     image: '/assets/photobooth/ecocampus-strip.png',
     width: 724,
     height: 2172,
-    exportScale: 1.5, // Renders at 1086 x 3258 px Ultra-HD
+    exportScale: 2, // Renders at 1448 x 4344 px (Each photo slot is 1320 x 1016 px Ultra-HD)
     slots: [
       {
         x: 32,

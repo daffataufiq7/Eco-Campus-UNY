@@ -6,9 +6,9 @@ import {
 
 export function usePhotoCapture() {
   /**
-   * Captures a single clean video frame from the active HTMLVideoElement
-   * using an offscreen HTML5 Canvas at the camera's native resolution.
-   * Never captures browser UI elements.
+   * Captures a single lossless PNG frame from the active HTMLVideoElement
+   * using an offscreen HTML5 Canvas at full native sensor resolution.
+   * Uses lossless image/png so zero JPEG compression artifacts are introduced.
    */
   const captureFromVideo = useCallback(
     (
@@ -20,8 +20,8 @@ export function usePhotoCapture() {
         return null;
       }
 
-      const sourceWidth = videoEl.videoWidth || 1280;
-      const sourceHeight = videoEl.videoHeight || 720;
+      const sourceWidth = videoEl.videoWidth || 1920;
+      const sourceHeight = videoEl.videoHeight || 1080;
       if (sourceWidth <= 0 || sourceHeight <= 0) {
         return null;
       }
@@ -30,14 +30,18 @@ export function usePhotoCapture() {
       offscreen.width = sourceWidth;
       offscreen.height = sourceHeight;
 
-      const ctx = offscreen.getContext('2d');
+      const ctx = offscreen.getContext('2d', {
+        alpha: false,
+        willReadFrequently: false,
+      });
       if (!ctx) return null;
 
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(videoEl, 0, 0, sourceWidth, sourceHeight);
 
-      const dataUrl = offscreen.toDataURL('image/jpeg', 0.94);
+      // Lossless PNG capture preserves 100% of sensor detail without JPEG blockiness
+      const dataUrl = offscreen.toDataURL('image/png');
 
       return {
         id: `photo-${slotIndex + 1}-${Date.now()}`,
@@ -54,7 +58,7 @@ export function usePhotoCapture() {
 
   /**
    * Reads a user-selected local image file into a CapturedPhotoItem
-   * without uploading anything to any remote server.
+   * at its full native resolution without uploading anything to any remote server.
    */
   const createPhotoFromFile = useCallback(
     (file: File, slotIndex: number): Promise<CapturedPhotoItem> => {
@@ -79,8 +83,8 @@ export function usePhotoCapture() {
             resolve({
               id: `upload-${slotIndex + 1}-${Date.now()}`,
               dataUrl,
-              width: img.naturalWidth || 1280,
-              height: img.naturalHeight || 720,
+              width: img.naturalWidth || 1920,
+              height: img.naturalHeight || 1080,
               capturedMirrored: false,
               adjustment: { ...DEFAULT_PHOTO_ADJUSTMENT },
               timestamp: Date.now(),
