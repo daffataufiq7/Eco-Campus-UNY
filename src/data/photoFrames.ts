@@ -18,40 +18,40 @@ export interface PhotoFrameConfig {
 }
 
 /**
- * Konfigurasi Frame Photobooth EcoCampus (Diukur langsung dari aset asli 341 x 1024 px).
+ * Konfigurasi Frame Photobooth EcoCampus HD (Diukur langsung dari aset asli 724 x 2172 px).
  * Ketiga slot foto telah dibersihkan dari piksel putih buram (alpha = 0)
  * sehingga foto pengguna tampil jernih di bawah dekorasi daun dan border hijau frame.
  */
 export const PHOTO_FRAMES: PhotoFrameConfig[] = [
   {
     id: 'ecocampus-classic',
-    name: 'EcoCampus Classic',
-    description: 'Frame resmi EcoCampus FT UNY dengan 3 slot foto vertikal.',
+    name: 'EcoCampus Classic HD',
+    description: 'Frame resmi EcoCampus FT UNY HD dengan 3 slot foto vertikal.',
     image: '/assets/photobooth/ecocampus-strip.png',
-    width: 341,
-    height: 1024,
-    exportScale: 3, // Renders at 1023 x 3072 px so captured 1080p webcam photos stay crisp
+    width: 724,
+    height: 2172,
+    exportScale: 1.5, // Renders at 1086 x 3258 px Ultra-HD
     slots: [
       {
-        x: 15,
-        y: 93,
-        width: 312,
-        height: 241,
-        borderRadius: 24,
+        x: 32,
+        y: 199,
+        width: 660,
+        height: 508,
+        borderRadius: 50,
       },
       {
-        x: 15,
-        y: 349,
-        width: 312,
-        height: 243,
-        borderRadius: 24,
+        x: 32,
+        y: 742,
+        width: 660,
+        height: 511,
+        borderRadius: 50,
       },
       {
-        x: 15,
-        y: 607,
-        width: 312,
-        height: 242,
-        borderRadius: 24,
+        x: 32,
+        y: 1288,
+        width: 660,
+        height: 511,
+        borderRadius: 50,
       },
     ],
   },
