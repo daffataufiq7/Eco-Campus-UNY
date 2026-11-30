@@ -7,6 +7,7 @@ import {
   Sparkles,
   BarChart3,
   Gamepad2,
+  Camera,
   Image as ImageIcon,
   Video,
   QrCode,
@@ -192,6 +193,24 @@ export const Navbar: React.FC = () => {
                   </div>
                   <p className="text-xs text-eco-muted mt-0.5">
                     Langsung mainkan Catch the Waste durasi 30 detik tanpa perlu membuka kunci level sebelumnya.
+                  </p>
+                </div>
+              </Link>
+
+              <Link
+                to="/game/photobooth"
+                onClick={() => setExhibitionModalOpen(false)}
+                className="p-4 rounded-2xl border-2 border-eco-leaf bg-eco-soft/70 hover:bg-eco-soft transition-all flex items-start gap-3.5 group"
+              >
+                <div className="w-11 h-11 rounded-xl bg-eco-secondary text-eco-lime flex items-center justify-center shrink-0">
+                  <Camera className="w-6 h-6" />
+                </div>
+                <div>
+                  <div className="font-extrabold text-eco-forest text-sm group-hover:underline">
+                    EcoCampus Photo Booth (3 Pose)
+                  </div>
+                  <p className="text-xs text-eco-muted mt-0.5">
+                    Abadikan momen pengunjung pameran dengan frame photo strip eksklusif FT UNY.
                   </p>
                 </div>
               </Link>

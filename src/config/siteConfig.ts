@@ -96,7 +96,7 @@ export const siteConfig: SiteConfig = {
     showFullStudentIdsByDefault: false,
   },
   deployment: {
-    productionUrl: null,
+    productionUrl: 'https://eco-campus-uny.vercel.app/',
   },
 };
 

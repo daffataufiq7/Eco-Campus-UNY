@@ -12,6 +12,9 @@ const Research = lazy(() =>
 const Game = lazy(() =>
   import('./pages/Game').then((m) => ({ default: m.Game }))
 );
+const PhotoBooth = lazy(() =>
+  import('./pages/PhotoBooth').then((m) => ({ default: m.PhotoBooth }))
+);
 const Campaign = lazy(() =>
   import('./pages/Campaign').then((m) => ({ default: m.Campaign }))
 );
@@ -33,6 +36,8 @@ export const App: React.FC = () => {
           <Route path="/game" element={<Game />} />
           <Route path="/game/play" element={<Game />} />
           <Route path="/game/result" element={<Game />} />
+          <Route path="/game/photobooth" element={<PhotoBooth />} />
+          <Route path="/photobooth" element={<PhotoBooth />} />
           <Route path="/kampanye" element={<Campaign />} />
           <Route path="/tentang" element={<About />} />
           <Route path="*" element={<NotFound />} />
