@@ -79,11 +79,11 @@ export const PosterViewer: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-2">
             <button
               type="button"
               onClick={() => setLightboxOpen(true)}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-eco-forest text-white hover:bg-eco-secondary font-extrabold text-xs sm:text-sm transition-colors shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-eco-forest text-white hover:bg-eco-secondary font-extrabold text-xs sm:text-sm transition-colors shadow-sm"
             >
               <Maximize2 className="w-4 h-4" />
               <span>Lihat Layar Penuh</span>
@@ -92,7 +92,7 @@ export const PosterViewer: React.FC = () => {
             <a
               href={posterUrl}
               download="Poster-Kampanye-EcoCampus-UNY.jpg"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-eco-soft text-eco-forest hover:bg-eco-leaf/25 border border-eco-leaf/40 font-extrabold text-xs sm:text-sm transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-eco-soft text-eco-forest hover:bg-eco-leaf/25 border border-eco-leaf/40 font-extrabold text-xs sm:text-sm transition-colors"
             >
               <Download className="w-4 h-4" />
               <span>Unduh Poster</span>
@@ -101,7 +101,7 @@ export const PosterViewer: React.FC = () => {
             <button
               type="button"
               onClick={handleSharePoster}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-eco-text hover:bg-slate-50 border border-slate-200 font-bold text-xs sm:text-sm transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-eco-text hover:bg-slate-50 border border-slate-200 font-bold text-xs sm:text-sm transition-colors"
             >
               {copiedLink ? (
                 <>

@@ -29,7 +29,7 @@ export const GameControls: React.FC<GameControlsProps> = ({
       />
 
       {/* Touch / Mobile & Click Movement Buttons */}
-      <div className="grid grid-cols-2 gap-3 pt-1">
+      <div className="grid grid-cols-2 gap-2.5 sm:gap-3 pt-1">
         <button
           type="button"
           onPointerDown={(e) => {
@@ -39,11 +39,12 @@ export const GameControls: React.FC<GameControlsProps> = ({
           onPointerUp={() => onMoveButtonState('left', false)}
           onPointerLeave={() => onMoveButtonState('left', false)}
           onPointerCancel={() => onMoveButtonState('left', false)}
-          className="py-3 sm:py-3.5 px-4 rounded-2xl bg-eco-soft hover:bg-eco-leaf/25 active:bg-eco-forest active:text-white text-eco-forest font-extrabold text-sm flex items-center justify-center gap-2 border border-eco-leaf/40 transition-colors touch-manipulation"
+          className="py-3 sm:py-3.5 px-3 sm:px-4 rounded-2xl bg-eco-soft hover:bg-eco-leaf/25 active:bg-eco-forest active:text-white text-eco-forest font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 border border-eco-leaf/40 transition-colors touch-manipulation"
           aria-label="Geser tempat sampah ke kiri"
         >
-          <ArrowLeft className="w-5 h-5" />
-          <span>Geser Kiri (A / ◀)</span>
+          <ArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
+          <span>Geser Kiri</span>
+          <span className="hidden sm:inline text-xs opacity-75">(A / ◀)</span>
         </button>
 
         <button
@@ -55,11 +56,12 @@ export const GameControls: React.FC<GameControlsProps> = ({
           onPointerUp={() => onMoveButtonState('right', false)}
           onPointerLeave={() => onMoveButtonState('right', false)}
           onPointerCancel={() => onMoveButtonState('right', false)}
-          className="py-3 sm:py-3.5 px-4 rounded-2xl bg-eco-soft hover:bg-eco-leaf/25 active:bg-eco-forest active:text-white text-eco-forest font-extrabold text-sm flex items-center justify-center gap-2 border border-eco-leaf/40 transition-colors touch-manipulation"
+          className="py-3 sm:py-3.5 px-3 sm:px-4 rounded-2xl bg-eco-soft hover:bg-eco-leaf/25 active:bg-eco-forest active:text-white text-eco-forest font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 sm:gap-2 border border-eco-leaf/40 transition-colors touch-manipulation"
           aria-label="Geser tempat sampah ke kanan"
         >
-          <span>Geser Kanan (D / ▶)</span>
-          <ArrowRight className="w-5 h-5" />
+          <span>Geser Kanan</span>
+          <span className="hidden sm:inline text-xs opacity-75">(D / ▶)</span>
+          <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
         </button>
       </div>
     </div>

@@ -163,12 +163,12 @@ export const GameResult: React.FC<GameResultProps> = ({
         </div>
 
         {/* Primary Action Buttons */}
-        <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
             <button
               type="button"
               onClick={onPlayAgain}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-eco-lime text-eco-forest hover:bg-[#72b512] font-extrabold text-sm transition-colors shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-eco-lime text-eco-forest hover:bg-[#72b512] font-extrabold text-sm transition-colors shadow-sm"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Main Lagi</span>
@@ -178,7 +178,7 @@ export const GameResult: React.FC<GameResultProps> = ({
               <button
                 type="button"
                 onClick={onNextLevel}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white text-eco-forest hover:bg-eco-soft font-extrabold text-sm transition-colors shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-eco-forest hover:bg-eco-soft font-extrabold text-sm transition-colors shadow-sm"
               >
                 <span>Level Berikutnya</span>
                 <ArrowRight className="w-4 h-4" />
@@ -188,7 +188,7 @@ export const GameResult: React.FC<GameResultProps> = ({
             <button
               type="button"
               onClick={onBackToLobby}
-              className="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm transition-colors"
             >
               <Home className="w-4 h-4" />
               <span>Kembali ke Menu Game</span>
@@ -197,7 +197,7 @@ export const GameResult: React.FC<GameResultProps> = ({
             <Button
               to="/edukasi"
               variant="outline"
-              className="!bg-transparent !border-white/30 !text-white hover:!bg-white/10"
+              className="w-full sm:w-auto !bg-transparent !border-white/30 !text-white hover:!bg-white/10"
               icon={<BookOpen className="w-4 h-4" />}
               iconPosition="left"
             >
@@ -208,7 +208,7 @@ export const GameResult: React.FC<GameResultProps> = ({
           <button
             type="button"
             onClick={handleCopyShare}
-            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-black/25 hover:bg-black/40 text-xs font-bold text-emerald-100 transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-black/25 hover:bg-black/40 text-xs font-bold text-emerald-100 transition-colors"
           >
             <Share2 className="w-3.5 h-3.5" />
             <span>{copiedShare ? 'Hasil Tersalin!' : 'Salin Hasil Skor'}</span>

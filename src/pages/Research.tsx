@@ -47,7 +47,7 @@ export const Research: React.FC = () => {
             <div
               role="tablist"
               aria-label="Tahap Evaluasi Survei"
-              className="inline-flex p-1.5 rounded-2xl bg-white border border-emerald-900/15 shadow-sm self-start lg:self-auto"
+              className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex p-1.5 rounded-2xl bg-white border border-emerald-900/15 shadow-sm self-start lg:self-auto"
             >
               {[
                 { id: 'before' as SurveyTab, label: 'Survei Before' },
@@ -62,7 +62,7 @@ export const Research: React.FC = () => {
                     aria-selected={isActive}
                     type="button"
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition-all ${
+                    className={`px-2 sm:px-4 py-2 rounded-xl text-[11px] sm:text-sm font-extrabold transition-all text-center truncate ${
                       isActive
                         ? 'bg-eco-forest text-white shadow-sm'
                         : 'text-eco-text hover:bg-eco-soft/60'

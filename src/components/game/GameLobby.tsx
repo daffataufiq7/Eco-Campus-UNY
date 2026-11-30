@@ -89,11 +89,11 @@ export const GameLobby: React.FC<GameLobbyProps> = ({
             </p>
 
             {/* Primary & Secondary Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => onStartGame(selectedLevelId, gameMode)}
-                className="inline-flex items-center gap-2.5 px-7 py-4 rounded-2xl bg-eco-lime text-eco-forest hover:bg-[#72b512] font-extrabold text-base shadow-lg transition-all active:scale-95"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-eco-lime text-eco-forest hover:bg-[#72b512] font-extrabold text-base shadow-lg transition-all active:scale-95"
               >
                 <Play className="w-5 h-5 fill-current" />
                 <span>Mulai Bermain</span>
@@ -102,7 +102,7 @@ export const GameLobby: React.FC<GameLobbyProps> = ({
               <button
                 type="button"
                 onClick={onOpenTutorial}
-                className="inline-flex items-center gap-2 px-5 py-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-extrabold text-sm transition-all"
+                className="inline-flex items-center justify-center gap-2 px-5 py-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-extrabold text-sm transition-all"
               >
                 <HelpCircle className="w-5 h-5" />
                 <span>Cara Bermain</span>
@@ -125,22 +125,28 @@ export const GameLobby: React.FC<GameLobbyProps> = ({
                 </span>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 text-center">
-                <div className="bg-black/20 rounded-2xl p-3">
-                  <div className="text-xs text-emerald-200 font-semibold">Total Skor Terbaik</div>
-                  <div className="text-2xl font-extrabold text-white mt-0.5">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3 text-center">
+                <div className="bg-black/20 rounded-2xl p-2.5 sm:p-3">
+                  <div className="text-[10px] sm:text-xs text-emerald-200 font-semibold leading-tight">
+                    Total Skor
+                  </div>
+                  <div className="text-lg sm:text-2xl font-extrabold text-white mt-1">
                     {totalBestScore}
                   </div>
                 </div>
-                <div className="bg-black/20 rounded-2xl p-3">
-                  <div className="text-xs text-emerald-200 font-semibold">Combo Tertinggi</div>
-                  <div className="text-2xl font-extrabold text-eco-lime mt-0.5">
+                <div className="bg-black/20 rounded-2xl p-2.5 sm:p-3">
+                  <div className="text-[10px] sm:text-xs text-emerald-200 font-semibold leading-tight">
+                    Combo Terbaik
+                  </div>
+                  <div className="text-lg sm:text-2xl font-extrabold text-eco-lime mt-1">
                     {progress.bestCombo}x
                   </div>
                 </div>
-                <div className="bg-black/20 rounded-2xl p-3">
-                  <div className="text-xs text-emerald-200 font-semibold">Lencana</div>
-                  <div className="text-2xl font-extrabold text-amber-300 mt-0.5">
+                <div className="bg-black/20 rounded-2xl p-2.5 sm:p-3">
+                  <div className="text-[10px] sm:text-xs text-emerald-200 font-semibold leading-tight">
+                    Lencana
+                  </div>
+                  <div className="text-lg sm:text-2xl font-extrabold text-amber-300 mt-1">
                     {progress.achievements.length}/{ACHIEVEMENTS.length}
                   </div>
                 </div>

@@ -55,11 +55,11 @@ export const Home: React.FC = () => {
           </svg>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="bg-white/80 backdrop-blur-md rounded-[32px] p-6 sm:p-10 lg:p-12 border-2 border-emerald-800/15 shadow-eco-card relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 relative z-10">
+          <div className="bg-white/85 backdrop-blur-md rounded-3xl sm:rounded-[32px] p-5 sm:p-10 lg:p-12 border-2 border-emerald-800/15 shadow-eco-card relative overflow-hidden">
             {/* Top Corner Leaf Accent inside Card (Matches Reference Frame) */}
             <svg
-              className="absolute -top-3 -right-3 w-28 sm:w-36 h-28 sm:h-36 text-eco-leaf/25 pointer-events-none"
+              className="absolute -top-3 -right-3 w-24 sm:w-36 h-24 sm:h-36 text-eco-leaf/25 pointer-events-none"
               viewBox="0 0 120 120"
               fill="none"
               aria-hidden="true"
@@ -75,37 +75,38 @@ export const Home: React.FC = () => {
               />
             </svg>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Hero Text (7 cols) */}
-              <div className="lg:col-span-7 space-y-6">
-                <div className="inline-flex flex-wrap items-center gap-2">
-                  <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#BF8B2E] text-white tracking-wide shadow-sm">
+              <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+                <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <span className="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-[#BF8B2E] text-white tracking-wide shadow-sm">
                     SDG 12
                   </span>
-                  <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-[#3F7E44] text-white tracking-wide shadow-sm">
+                  <span className="px-2.5 sm:px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-[#3F7E44] text-white tracking-wide shadow-sm">
                     SDG 13
                   </span>
-                  <span className="px-3.5 py-1 rounded-full text-xs font-bold bg-eco-soft text-eco-forest border border-eco-leaf/40 shadow-sm">
+                  <span className="px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-eco-soft text-eco-forest border border-eco-leaf/40 shadow-sm">
                     INISIATIF MAHASISWA • SDG 12 &amp; SDG 13
                   </span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-eco-forest tracking-tight leading-[1.12]">
+                <h1 className="text-2xl sm:text-5xl lg:text-[52px] font-extrabold text-eco-forest tracking-tight leading-[1.15] sm:leading-[1.12]">
                   Pilah Sampahmu,
                   <span className="block text-eco-secondary mt-1">
                     Jagalah Lingkungan Kampusmu.
                   </span>
                 </h1>
 
-                <p className="text-base sm:text-lg text-eco-text/85 leading-relaxed max-w-2xl">
+                <p className="text-sm sm:text-lg text-eco-text/85 leading-relaxed max-w-2xl">
                   Bersama EcoCampus, pelajari cara memilah sampah, jelajahi hasil penelitian mahasiswa, dan mulai kebiasaan baik untuk lingkungan kampus yang lebih bersih dan berkelanjutan.
                 </p>
 
-                <div className="flex flex-wrap items-center gap-3.5 pt-1">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
                   <Button
                     to="/edukasi"
                     variant="primary"
                     size="lg"
+                    className="w-full sm:w-auto"
                     icon={<ArrowRight className="w-5 h-5" />}
                   >
                     Mulai Belajar
@@ -114,6 +115,7 @@ export const Home: React.FC = () => {
                     to="/game"
                     variant="outline"
                     size="lg"
+                    className="w-full sm:w-auto"
                     icon={<Gamepad2 className="w-5 h-5" />}
                     iconPosition="left"
                   >
@@ -121,17 +123,17 @@ export const Home: React.FC = () => {
                   </Button>
                 </div>
 
-                <div className="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-semibold text-eco-muted">
+                <div className="pt-1 sm:pt-2 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-2 text-xs font-semibold text-eco-muted">
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-eco-organic" />
+                    <CheckCircle2 className="w-4 h-4 text-eco-organic shrink-0" />
                     Riset Mahasiswa TI FT UNY
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-eco-organic" />
+                    <CheckCircle2 className="w-4 h-4 text-eco-organic shrink-0" />
                     Pencarian 40+ Jenis Sampah (EcoFind)
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4 text-eco-organic" />
+                    <CheckCircle2 className="w-4 h-4 text-eco-organic shrink-0" />
                     Game Arcade Interaktif 2D
                   </span>
                 </div>
@@ -139,14 +141,14 @@ export const Home: React.FC = () => {
 
               {/* Hero Illustration + Interactive Bin Explorer (5 cols) */}
               <div className="lg:col-span-5 space-y-3.5">
-                <div className="relative bg-gradient-to-b from-eco-soft to-white p-3 sm:p-4 rounded-3xl shadow-eco-card border-2 border-eco-leaf/30 group">
+                <div className="relative bg-gradient-to-b from-eco-soft to-white p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl shadow-eco-card border-2 border-eco-leaf/30 group">
                   {/* Floating Interactive Badge */}
-                  <div className="absolute top-6 right-6 z-10 px-3 py-1 rounded-full bg-eco-forest/90 backdrop-blur-sm text-white text-[11px] font-extrabold flex items-center gap-1.5 shadow-md">
-                    <Leaf className="w-3.5 h-3.5 text-eco-lime" />
+                  <div className="absolute top-4 right-4 sm:top-6 sm:right-6 z-10 px-2.5 sm:px-3 py-1 rounded-full bg-eco-forest/90 backdrop-blur-sm text-white text-[10px] sm:text-[11px] font-extrabold flex items-center gap-1.5 shadow-md">
+                    <Leaf className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-eco-lime" />
                     <span>FT UNY • Kampus Hijau</span>
                   </div>
 
-                  <div className="overflow-hidden rounded-2xl border border-emerald-900/10">
+                  <div className="overflow-hidden rounded-xl sm:rounded-2xl border border-emerald-900/10">
                     <img
                       src="/assets/illustrations/hero-campus.jpg"
                       alt="Ilustrasi lingkungan kampus hijau Fakultas Teknik UNY dengan empat tempat sampah terpilah"
@@ -155,16 +157,18 @@ export const Home: React.FC = () => {
                   </div>
 
                   {/* Interactive Mini Waste Bin Selector inside Hero Card */}
-                  <div className="mt-3.5 p-3 rounded-2xl bg-eco-warm/90 border border-emerald-900/10 space-y-2.5">
-                    <div className="flex items-center justify-between text-[11px] font-extrabold text-eco-forest">
+                  <div className="mt-3 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-eco-warm/90 border border-emerald-900/10 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] font-extrabold text-eco-forest">
                       <span className="inline-flex items-center gap-1">
-                        <Recycle className="w-3.5 h-3.5 text-eco-secondary" />
-                        Klik Tempat Sampah untuk Cek Contoh:
+                        <Recycle className="w-3.5 h-3.5 text-eco-secondary shrink-0" />
+                        <span>Klik Tempat Sampah untuk Cek Contoh:</span>
                       </span>
-                      <span className="text-eco-secondary">Kenali • Pilah • Buang</span>
+                      <span className="text-eco-secondary hidden sm:inline">
+                        Kenali • Pilah • Buang
+                      </span>
                     </div>
 
-                    <div className="grid grid-cols-4 gap-1.5">
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                       {WASTE_CATEGORY_LIST.map((cat) => {
                         const isSelected = activeBinPreview === cat.id;
                         return (
@@ -172,9 +176,9 @@ export const Home: React.FC = () => {
                             key={cat.id}
                             type="button"
                             onClick={() => setActiveBinPreview(cat.id)}
-                            className={`px-2 py-1.5 rounded-xl text-[11px] font-extrabold transition-all border ${
+                            className={`px-2.5 py-2 sm:py-1.5 rounded-xl text-[11px] font-extrabold transition-all border touch-manipulation ${
                               isSelected
-                                ? 'text-white shadow-sm scale-[1.03]'
+                                ? 'text-white shadow-sm scale-[1.02]'
                                 : 'bg-white hover:opacity-90'
                             }`}
                             style={{
@@ -190,14 +194,14 @@ export const Home: React.FC = () => {
                     </div>
 
                     <div
-                      className="px-3 py-2 rounded-xl text-xs border flex items-center justify-between gap-2 transition-colors"
+                      className="px-3 py-2.5 rounded-xl text-xs border flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 transition-colors"
                       style={{
                         backgroundColor: selectedBinMeta.bgLight,
                         borderColor: selectedBinMeta.borderLight,
                         color: selectedBinMeta.textDark,
                       }}
                     >
-                      <div className="truncate">
+                      <div className="leading-snug">
                         <strong className="font-extrabold">
                           {selectedBinMeta.shortName}:
                         </strong>{' '}
@@ -205,7 +209,7 @@ export const Home: React.FC = () => {
                       </div>
                       <Link
                         to={`/edukasi#kategori-${selectedBinMeta.id}`}
-                        className="font-extrabold underline shrink-0"
+                        className="font-extrabold underline shrink-0 self-end sm:self-auto"
                       >
                         Detail →
                       </Link>

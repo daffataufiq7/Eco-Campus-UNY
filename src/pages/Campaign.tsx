@@ -146,11 +146,11 @@ export const Campaign: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
               <button
                 type="button"
                 onClick={handleCopyLink}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-eco-lime text-eco-forest hover:bg-[#72b512] font-extrabold text-xs sm:text-sm transition-colors shadow-sm"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-eco-lime text-eco-forest hover:bg-[#72b512] font-extrabold text-xs sm:text-sm transition-colors shadow-sm"
               >
                 {copiedPageUrl ? (
                   <>
@@ -168,7 +168,7 @@ export const Campaign: React.FC = () => {
               <button
                 type="button"
                 onClick={handleNativeShare}
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-extrabold text-xs sm:text-sm transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-extrabold text-xs sm:text-sm transition-colors"
               >
                 <Share2 className="w-4 h-4" />
                 <span>Bagikan Kampanye</span>
@@ -177,7 +177,7 @@ export const Campaign: React.FC = () => {
               <a
                 href={siteConfig.assets.posterImage}
                 download="Poster-Kampanye-EcoCampus-UNY.jpg"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl bg-white text-eco-forest hover:bg-eco-soft font-extrabold text-xs sm:text-sm transition-colors"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white text-eco-forest hover:bg-eco-soft font-extrabold text-xs sm:text-sm transition-colors"
               >
                 <Download className="w-4 h-4" />
                 <span>Unduh Poster Asli</span>
