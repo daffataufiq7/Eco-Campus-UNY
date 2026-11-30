@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1130" fill="none">
+  <!-- Background -->
+  <rect width="800" height="1130" rx="24" fill="#F0FDF4"/>
+  <circle cx="720" cy="110" r="180" fill="#DCFCE7"/>
+  <circle cx="80" cy="980" r="210" fill="#DCFCE7"/>
+
+  <!-- Top Header Banner -->
+  <rect x="48" y="42" width="704" height="86" rx="20" fill="#14532D"/>
+  <circle cx="96" cy="85" r="24" fill="#84CC16"/>
+  <path d="M106 72C94 72 86 79 85 93C92 93 100 89 105 79" stroke="#14532D" stroke-width="4" stroke-linecap="round"/>
+  <text x="136" y="79" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="24">ECOCAMPUS — FT UNY 2026</text>
+  <text x="136" y="104" fill="#A7F3D0" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14">GERAKAN PEMILAHAN SAMPAH MAHASISWA • KELOMPOK 3 TEKNOLOGI INFORMASI</text>
+
+  <!-- SDG Badges -->
+  <rect x="48" y="152" width="120" height="38" rx="19" fill="#BF8B2E"/>
+  <text x="108" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="15">SDG 12</text>
+  <rect x="180" y="152" width="120" height="38" rx="19" fill="#3F7E44"/>
+  <text x="240" y="176" text-anchor="middle" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="15">SDG 13</text>
+  <rect x="312" y="152" width="240" height="38" rx="19" fill="#DCFCE7" stroke="#35874A" stroke-width="1.5"/>
+  <text x="432" y="176" text-anchor="middle" fill="#14532D" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="14">KENALI • PILAH • BUANG</text>
+
+  <!-- Main Title -->
+  <text x="48" y="248" fill="#14532D" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="44">Pilah Sampahmu,</text>
+  <text x="48" y="302" fill="#397B35" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="44">Jagalah Lingkungan Kampusmu.</text>
+  <text x="48" y="342" fill="#173B2B" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="18">Mulai kebiasaan sederhana memilah sampah dari sumbernya demi kampus yang bersih dan berkelanjutan.</text>
+
+  <!-- 3 Poster Waste Category Cards -->
+  <!-- Card 1: Sampah Alami -->
+  <rect x="48" y="380" width="220" height="380" rx="22" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <rect x="48" y="380" width="220" height="76" rx="22" fill="#35874A"/>
+  <text x="158" y="426" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="20">Sampah Alami</text>
+  <circle cx="158" cy="515" r="44" fill="#ECFDF3"/>
+  <path d="M138 525C148 490 175 485 182 505C172 528 150 532 138 525Z" fill="#FACC15" stroke="#CA8A04" stroke-width="3"/>
+  <path d="M150 495C160 478 178 480 182 492" stroke="#35874A" stroke-width="4" stroke-linecap="round"/>
+  <text x="158" y="592" text-anchor="middle" fill="#173B2B" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14">Berasal dari bahan organik</text>
+  <text x="158" y="612" text-anchor="middle" fill="#173B2B" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14">&amp; mudah terurai alami.</text>
+  <rect x="66" y="642" width="184" height="96" rx="14" fill="#F0FDF4"/>
+  <text x="158" y="668" text-anchor="middle" fill="#14532D" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="13">CONTOH:</text>
+  <text x="158" y="690" text-anchor="middle" fill="#35874A" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="13">Sisa makanan, kulit buah,</text>
+  <text x="158" y="710" text-anchor="middle" fill="#35874A" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="13">daun kering, ranting kecil.</text>
+
+  <!-- Card 2: Sampah Daur Ulang -->
+  <rect x="290" y="380" width="220" height="380" rx="22" fill="#FFFFFF" stroke="#FDE047" stroke-width="2"/>
+  <rect x="290" y="380" width="220" height="76" rx="22" fill="#D8A01C"/>
+  <text x="400" y="426" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="20">Sampah Daur Ulang</text>
+  <circle cx="400" cy="515" r="44" fill="#FEF9C3"/>
+  <rect x="386" y="485" width="28" height="58" rx="6" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+  <rect x="392" y="476" width="16" height="9" rx="2" fill="#0284C7"/>
+  <text x="400" y="592" text-anchor="middle" fill="#173B2B" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14">Material bersih yang dapat</text>
+  <text x="400" y="612" text-anchor="middle" fill="#173B2B" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14">dimanfaatkan kembali.</text>
+  <rect x="308" y="642" width="184" height="96" rx="14" fill="#FEFCE8"/>
+  <text x="400" y="668" text-anchor="middle" fill="#713F12" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="13">CONTOH:</text>
+  <text x="400" y="690" text-anchor="middle" fill="#A16207" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="13">Botol plastik bersih, kaleng,</text>
+  <text x="400" y="710" text-anchor="middle" fill="#A16207" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="13">kardus kering, kertas HVS.</text>
+
+  <!-- Card 3: Sampah Khusus -->
+  <rect x="532" y="380" width="220" height="380" rx="22" fill="#FFFFFF" stroke="#FCA5A5" stroke-width="2"/>
+  <rect x="532" y="380" width="220" height="76" rx="22" fill="#C44747"/>
+  <text x="642" y="426" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="20">Sampah Khusus</text>
+  <circle cx="642" cy="515" r="44" fill="#FEE2E2"/>
+  <rect x="626" y="488" width="32" height="52" rx="5" fill="#EF4444" stroke="#991B1B" stroke-width="3"/>
+  <rect x="634" y="480" width="16" height="8" rx="2" fill="#475569"/>
+  <path d="M644 498L636 514H646L638 530" stroke="#FEF08A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="642" y="592" text-anchor="middle" fill="#173B2B" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14">Membutuhkan penanganan</text>
+  <text x="642" y="612" text-anchor="middle" fill="#173B2B" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14">&amp; pengumpulan tersendiri.</text>
+  <rect x="550" y="642" width="184" height="96" rx="14" fill="#FEF2F2"/>
+  <text x="642" y="668" text-anchor="middle" fill="#7F1D1D" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="13">CONTOH:</text>
+  <text x="642" y="690" text-anchor="middle" fill="#B91C1C" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="13">Baterai bekas, lampu</text>
+  <text x="642" y="710" text-anchor="middle" fill="#B91C1C" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="13">fluoresen, limbah elektronik.</text>
+
+  <!-- Research Fact Callout -->
+  <rect x="48" y="794" width="704" height="154" rx="22" fill="#14532D"/>
+  <text x="82" y="838" fill="#84CC16" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="20">FAKTA SURVEI ECOCAMPUS DI KAMPUS:</text>
+  <text x="82" y="874" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17">• 99% jawaban pengetahuan identifikasi dasar sampah sudah benar (99/100 jawaban).</text>
+  <text x="82" y="904" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="17">• Namun baru 44% respons terpilih yang melaporkan sering atau selalu memilah sampah.</text>
+  <text x="82" y="932" fill="#A7F3D0" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="14">Mari ubah pengetahuan menjadi kebiasaan nyata setiap hari di lingkungan kampus!</text>
+
+  <!-- Footer Banner -->
+  <rect x="48" y="976" width="704" height="106" rx="20" fill="#FFFFFF" stroke="#BBF7D0" stroke-width="2"/>
+  <text x="82" y="1018" fill="#14532D" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="18">Proyek Mata Kuliah Pendidikan dan Pembangunan Berkelanjutan (2026)</text>
+  <text x="82" y="1044" fill="#397B35" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="14">Dosen Pengampu: Dr. Dra. Umi Rochayati, M.T. • Program Studi Teknologi Informasi — DPTEI FT UNY</text>
+  <text x="82" y="1066" fill="#64748B" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="13">Kelompok 3: Daffa • Pramudya • Mitchel • Mukti • Angga • Aditya • Vivien</text>
+</svg>

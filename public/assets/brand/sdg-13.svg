@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="16" fill="#3F7E44"/>
+  <text x="14" y="36" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="24">13</text>
+  <text x="46" y="24" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.5">PENANGANAN</text>
+  <text x="46" y="34" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.5">PERUBAHAN</text>
+  <text x="46" y="44" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.5">IKLIM</text>
+  <path d="M22 76C32 60 45 54 60 54C75 54 88 60 98 76C88 92 75 98 60 98C45 98 32 92 22 76Z" fill="#FFFFFF"/>
+  <circle cx="60" cy="76" r="14" fill="#3F7E44"/>
+  <path d="M54 70C58 68 64 70 65 74C66 78 61 83 56 81C52 79 51 73 54 70Z" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <circle cx="60" cy="60" r="54" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="3"/>
+  <!-- Crumpled Tissue & Multilayer Wrapper -->
+  <path d="M32 68C28 56 36 44 48 46C56 40 68 48 64 60C70 70 58 82 46 78C36 82 30 74 32 68Z" fill="#FFFFFF" stroke="#64748B" stroke-width="3"/>
+  <rect x="58" y="46" width="32" height="40" rx="4" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+  <path d="M58 54H90M58 78H90" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="3 3"/>
+</svg>

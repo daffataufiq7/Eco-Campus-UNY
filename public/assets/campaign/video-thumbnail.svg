@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="vidBg" x1="0" y1="0" x2="960" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="55%" stop-color="#1E5631"/>
+      <stop offset="100%" stop-color="#35874A"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" rx="24" fill="url(#vidBg)"/>
+  <circle cx="820" cy="90" r="180" fill="#65A84C" fill-opacity="0.22"/>
+  <circle cx="140" cy="460" r="220" fill="#84CC16" fill-opacity="0.15"/>
+  <!-- Leaf icon -->
+  <path d="M510 140C476 140 448 160 444 198C464 198 488 188 502 164C488 174 470 180 454 182C466 164 486 152 510 140Z" fill="#84CC16"/>
+  <text x="480" y="255" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="52">EcoCampus</text>
+  <text x="480" y="305" text-anchor="middle" fill="#DCFCE7" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="30">Gerakan Pemilahan Sampah Mahasiswa</text>
+  <text x="480" y="348" text-anchor="middle" fill="#A7F3D0" font-family="Inter, Arial, sans-serif" font-weight="500" font-size="18">Video Kampanye Edukasi • Kelompok 3 Teknologi Informasi FT UNY</text>
+  <!-- Play Button Graphic -->
+  <circle cx="480" cy="426" r="42" fill="#FFFFFF"/>
+  <path d="M470 408L500 426L470 444V408Z" fill="#14532D"/>
+</svg>

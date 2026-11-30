@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="65%" stop-color="#ECFDF5"/>
+      <stop offset="100%" stop-color="#D1FAE5"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky3)"/>
+  <!-- Academic Building Silhouette (Gedung LPTK inspiration) -->
+  <g transform="translate(310, 145)">
+    <polygon points="10,55 170,10 330,55" fill="#94A3B8"/>
+    <rect x="20" y="55" width="300" height="260" rx="6" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="3"/>
+    <rect x="115" y="42" width="110" height="273" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <rect x="135" y="58" width="70" height="26" rx="5" fill="#14532D"/>
+    <text x="170" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="800" font-size="14">UNY</text>
+  </g>
+  <!-- Trees Left & Right -->
+  <circle cx="120" cy="340" r="65" fill="#35874A"/>
+  <circle cx="840" cy="340" r="65" fill="#35874A"/>
+  <!-- Ground -->
+  <rect x="0" y="455" width="960" height="85" fill="#35874A"/>
+  <rect x="0" y="485" width="960" height="55" fill="#14532D"/>
+</svg>

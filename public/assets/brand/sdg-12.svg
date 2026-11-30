@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <rect width="120" height="120" rx="16" fill="#BF8B2E"/>
+  <text x="14" y="36" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="24">12</text>
+  <text x="46" y="24" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.5">KONSUMSI DAN</text>
+  <text x="46" y="34" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.5">PRODUKSI YANG</text>
+  <text x="46" y="44" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="8.5">BERTANGGUNG JAWAB</text>
+  <path d="M42 78C33 78 27 72 27 65C27 58 33 52 42 52C52 52 60 65 60 65C60 65 68 78 78 78C87 78 93 72 93 65C93 58 87 52 78 52C71 52 66 57 63 61" stroke="#FFFFFF" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M68 53L61 62L71 64" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

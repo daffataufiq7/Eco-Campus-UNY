@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+  <defs>
+    <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BAE6FD"/>
+      <stop offset="60%" stop-color="#E0F2FE"/>
+      <stop offset="100%" stop-color="#DCFCE7"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#sky1)"/>
+  <circle cx="110" cy="88" r="42" fill="#FEF08A" fill-opacity="0.9"/>
+  <!-- Clouds -->
+  <ellipse cx="260" cy="95" rx="58" ry="22" fill="#FFFFFF" fill-opacity="0.8"/>
+  <ellipse cx="720" cy="80" rx="68" ry="24" fill="#FFFFFF" fill-opacity="0.8"/>
+  <!-- Distant Trees & Hills -->
+  <path d="M0 370Q240 315 480 355T960 340V540H0V370Z" fill="#BBF7D0"/>
+  <!-- Gazebo Discussion Area (Taman Media DPTEI inspiration) -->
+  <g transform="translate(650, 215)">
+    <polygon points="0,55 95,10 190,55" fill="#9A3412"/>
+    <rect x="24" y="55" width="12" height="115" fill="#B45309"/>
+    <rect x="154" y="55" width="12" height="115" fill="#B45309"/>
+    <rect x="16" y="145" width="158" height="26" rx="4" fill="#78350F"/>
+  </g>
+  <!-- Trees -->
+  <g transform="translate(90, 195)">
+    <rect x="52" y="120" width="22" height="90" fill="#78350F"/>
+    <circle cx="63" cy="88" r="56" fill="#35874A"/>
+    <circle cx="32" cy="108" r="40" fill="#65A84C"/>
+    <circle cx="95" cy="106" r="42" fill="#14532D"/>
+  </g>
+  <!-- Ground & Pathway -->
+  <rect x="0" y="455" width="960" height="85" fill="#35874A"/>
+  <rect x="0" y="485" width="960" height="55" fill="#14532D"/>
+</svg>
