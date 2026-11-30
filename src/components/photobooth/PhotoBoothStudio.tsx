@@ -8,9 +8,11 @@ import { CameraDeviceOption } from '../../hooks/useCamera';
 import { CameraPreview } from './CameraPreview';
 import { CameraControls } from './CameraControls';
 import { FramePreview } from './FramePreview';
+import { FrameSelector } from './FrameSelector';
 
 interface PhotoBoothStudioProps {
   frame: PhotoFrameConfig;
+  onSelectFrame: (frame: PhotoFrameConfig) => void;
   photos: (CapturedPhotoItem | null)[];
   sessionState: PhotoBoothState;
   activeSlotIndex: number;
@@ -40,6 +42,7 @@ interface PhotoBoothStudioProps {
 
 export const PhotoBoothStudio: React.FC<PhotoBoothStudioProps> = ({
   frame,
+  onSelectFrame,
   photos,
   sessionState,
   activeSlotIndex,
@@ -205,6 +208,19 @@ export const PhotoBoothStudio: React.FC<PhotoBoothStudioProps> = ({
             activeSlotIndex={activeSlotIndex}
             maxWidthClass="max-w-[200px] sm:max-w-[220px]"
           />
+
+          {/* Quick Template Switcher in Studio */}
+          <div className="pt-3 border-t border-slate-100 space-y-2">
+            <span className="text-[11px] font-extrabold uppercase tracking-wider text-eco-forest block text-center">
+              Ganti Template Frame:
+            </span>
+            <FrameSelector
+              selectedFrameId={frame.id}
+              onSelectFrame={onSelectFrame}
+              disabled={isCapturingSequence}
+              compact
+            />
+          </div>
 
           <p className="text-[11px] text-center text-eco-muted leading-relaxed">
             Setiap pose yang berhasil diambil langsung terpasang secara otomatis ke dalam slot frame EcoCampus.

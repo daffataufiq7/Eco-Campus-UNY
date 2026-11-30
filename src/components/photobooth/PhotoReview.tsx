@@ -17,10 +17,12 @@ import { CapturedPhotoItem, PhotoAdjustment } from '../../utils/photoComposition
 import { PhotoFilterId, getPhotoFilterById } from '../../utils/photoFilters';
 import { FilterSelector } from './FilterSelector';
 import { FramePreview } from './FramePreview';
+import { FrameSelector } from './FrameSelector';
 import { ImageLightbox } from '../common/ImageLightbox';
 
 interface PhotoReviewProps {
   frame: PhotoFrameConfig;
+  onSelectFrame: (frame: PhotoFrameConfig) => void;
   photos: (CapturedPhotoItem | null)[];
   selectedFilter: PhotoFilterId;
   onSelectFilter: (filterId: PhotoFilterId) => void;
@@ -41,6 +43,7 @@ interface PhotoReviewProps {
 
 export const PhotoReview: React.FC<PhotoReviewProps> = ({
   frame,
+  onSelectFrame,
   photos,
   selectedFilter,
   onSelectFilter,
@@ -131,13 +134,21 @@ export const PhotoReview: React.FC<PhotoReviewProps> = ({
       {/* Main Content Grid: Left 3 Photo Cards + Filter/Mirror Controls (8 cols), Right Complete Strip Preview (4 cols) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-8 space-y-6">
-          {/* Global Filter & Mirror Output Toolbar */}
-          <div className="bg-white rounded-3xl p-5 sm:p-6 border border-emerald-900/15 shadow-eco-card space-y-4">
-            <FilterSelector
-              selectedFilter={selectedFilter}
-              onSelectFilter={onSelectFilter}
+          {/* Global Template Frame, Filter & Mirror Output Toolbar */}
+          <div className="bg-white rounded-3xl p-5 sm:p-6 border border-emerald-900/15 shadow-eco-card space-y-5">
+            <FrameSelector
+              selectedFrameId={frame.id}
+              onSelectFrame={onSelectFrame}
               disabled={isComposing}
             />
+
+            <div className="pt-4 border-t border-slate-100">
+              <FilterSelector
+                selectedFilter={selectedFilter}
+                onSelectFilter={onSelectFilter}
+                disabled={isComposing}
+              />
+            </div>
 
             <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
               <div className="text-xs text-eco-muted">

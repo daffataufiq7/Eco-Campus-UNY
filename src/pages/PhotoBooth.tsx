@@ -13,6 +13,7 @@ export const PhotoBooth: React.FC = () => {
     sessionState,
     setSessionState,
     selectedFrame,
+    setSelectedFrame,
     photos,
     activeSlotIndex,
     singleRetakeSlot,
@@ -103,6 +104,7 @@ export const PhotoBooth: React.FC = () => {
         {sessionState === 'IDLE' && (
           <PhotoBoothLobby
             frame={selectedFrame}
+            onSelectFrame={setSelectedFrame}
             onStartCamera={enterStudioWithCamera}
             onUploadFallback={uploadFallbackPhotos}
           />
@@ -131,6 +133,7 @@ export const PhotoBooth: React.FC = () => {
         {isStudioState && (
           <PhotoBoothStudio
             frame={selectedFrame}
+            onSelectFrame={setSelectedFrame}
             photos={photos}
             sessionState={sessionState}
             activeSlotIndex={activeSlotIndex}
@@ -172,6 +175,7 @@ export const PhotoBooth: React.FC = () => {
         {(sessionState === 'REVIEW' || sessionState === 'COMPOSING') && (
           <PhotoReview
             frame={selectedFrame}
+            onSelectFrame={setSelectedFrame}
             photos={photos}
             selectedFilter={selectedFilter}
             onSelectFilter={setSelectedFilter}

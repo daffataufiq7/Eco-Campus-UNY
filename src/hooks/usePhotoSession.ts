@@ -30,7 +30,8 @@ export function usePhotoSession() {
   const { captureFromVideo, createPhotoFromFile } = usePhotoCapture();
 
   const [sessionState, setSessionState] = useState<PhotoBoothState>('IDLE');
-  const [selectedFrame] = useState<PhotoFrameConfig>(DEFAULT_PHOTO_FRAME);
+  const [selectedFrame, setSelectedFrame] =
+    useState<PhotoFrameConfig>(DEFAULT_PHOTO_FRAME);
   const [photos, setPhotos] = useState<(CapturedPhotoItem | null)[]>([
     null,
     null,
@@ -418,6 +419,7 @@ export function usePhotoSession() {
     sessionState,
     setSessionState,
     selectedFrame,
+    setSelectedFrame,
     photos,
     activeSlotIndex,
     singleRetakeSlot,

@@ -11,15 +11,18 @@ import {
   Download,
 } from 'lucide-react';
 import { PhotoFrameConfig } from '../../data/photoFrames';
+import { FrameSelector } from './FrameSelector';
 
 interface PhotoBoothLobbyProps {
   frame: PhotoFrameConfig;
+  onSelectFrame: (frame: PhotoFrameConfig) => void;
   onStartCamera: () => void;
   onUploadFallback: (files: FileList) => void;
 }
 
 export const PhotoBoothLobby: React.FC<PhotoBoothLobbyProps> = ({
   frame,
+  onSelectFrame,
   onStartCamera,
   onUploadFallback,
 }) => {
@@ -107,6 +110,14 @@ export const PhotoBoothLobby: React.FC<PhotoBoothLobbyProps> = ({
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Template Frame Selector in Lobby */}
+            <div className="p-4 rounded-2xl bg-eco-warm/90 border border-emerald-900/10">
+              <FrameSelector
+                selectedFrameId={frame.id}
+                onSelectFrame={onSelectFrame}
+              />
             </div>
 
             {/* CTAs */}
