@@ -145,35 +145,37 @@ export function useCamera() {
         if (videoTrack) {
           // Upgrade track to maximum supported hardware resolution & continuous focus/exposure if browser exposes capabilities
           try {
-            const caps = (
-              videoTrack as MediaStreamTrack & {
-                getCapabilities?: () => Record<string, unknown>;
-              }
-            ).getCapabilities?.();
+            const rawCaps =
+              typeof videoTrack.getCapabilities === 'function'
+                ? (videoTrack.getCapabilities() as unknown as Record<
+                    string,
+                    unknown
+                  >)
+                : null;
 
-            if (caps) {
+            if (rawCaps) {
               const advanced: Record<string, unknown> = {};
               if (
-                Array.isArray(caps.focusMode) &&
-                caps.focusMode.includes('continuous')
+                Array.isArray(rawCaps.focusMode) &&
+                rawCaps.focusMode.includes('continuous')
               ) {
                 advanced.focusMode = 'continuous';
               }
               if (
-                Array.isArray(caps.exposureMode) &&
-                caps.exposureMode.includes('continuous')
+                Array.isArray(rawCaps.exposureMode) &&
+                rawCaps.exposureMode.includes('continuous')
               ) {
                 advanced.exposureMode = 'continuous';
               }
               if (
-                Array.isArray(caps.whiteBalanceMode) &&
-                caps.whiteBalanceMode.includes('continuous')
+                Array.isArray(rawCaps.whiteBalanceMode) &&
+                rawCaps.whiteBalanceMode.includes('continuous')
               ) {
                 advanced.whiteBalanceMode = 'continuous';
               }
               if (Object.keys(advanced).length > 0) {
                 await videoTrack.applyConstraints({
-                  advanced: [advanced as MediaTrackConstraintSet],
+                  advanced: [advanced as unknown as MediaTrackConstraintSet],
                 });
               }
             }
