@@ -20,6 +20,7 @@ import { PageLayout } from '../components/layout/PageLayout';
 import { Button } from '../components/common/Button';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { StatCard } from '../components/common/StatCard';
+import { HomeSpotlightVideo } from '../components/home/HomeSpotlightVideo';
 import {
   siteConfig,
   WASTE_CATEGORY_LIST,
@@ -253,6 +254,9 @@ export const Home: React.FC = () => {
           />
         </div>
       </section>
+
+      {/* SECTION 2.5 — ECOCAMPUS SPOTLIGHT VIDEO REEL */}
+      <HomeSpotlightVideo />
 
       {/* SECTION 3 — ABOUT THE PROBLEM */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">

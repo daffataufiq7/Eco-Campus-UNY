@@ -48,6 +48,7 @@ export interface SiteConfig {
     designShowcaseImage: string;
     campaignVideoLocal: string;
     campaignVideos: CampaignVideoItem[];
+    homeSpotlightVideo: string;
     campaignVideoYoutubeUrl: string | null;
     videoThumbnail: string;
   };
@@ -123,6 +124,7 @@ export const siteConfig: SiteConfig = {
       },
     ],
     campaignVideoYoutubeUrl: null, // Opsional: isi URL embed YouTube jika tersedia
+    homeSpotlightVideo: '/assets/campaign/video-home-reel.mp4',
     videoThumbnail: '/assets/campaign/video-thumbnail.svg',
   },
   privacy: {
