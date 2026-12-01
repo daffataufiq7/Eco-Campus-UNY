@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   Gamepad2,
   Camera,
@@ -20,7 +20,6 @@ import { GameResult } from '../components/game/GameResult';
 import { GameTutorial } from '../components/game/GameTutorial';
 
 export const Game: React.FC = () => {
-  const [searchParams, setSearchParams] = useSearchParams();
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const gameContainerRef = useRef<HTMLDivElement | null>(null);
@@ -53,16 +52,6 @@ export const Game: React.FC = () => {
     setMoveButtonState,
     returnToLobby,
   } = useGame();
-
-  // Check if launched with ?mode=demo from Exhibition Quick Menu
-  useEffect(() => {
-    const modeParam = searchParams.get('mode');
-    if (modeParam === 'demo') {
-      setGameMode('demo');
-      startRound(1, 'demo');
-      setSearchParams({}, { replace: true });
-    }
-  }, [searchParams, setGameMode, setSearchParams, startRound]);
 
   const keyboardStateRef = useKeyboardControls({
     isActive: screenState === 'playing' || screenState === 'paused',
@@ -103,7 +92,7 @@ export const Game: React.FC = () => {
             <div className="text-center max-w-3xl mx-auto space-y-3">
               <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-white text-eco-forest border border-eco-leaf/30 shadow-sm">
                 <Sparkles className="w-3.5 h-3.5 text-eco-secondary" />
-                Zona Aktivitas Interaktif Pameran UNY
+                Zona Aktivitas Interaktif EcoCampus
               </span>
               <h1 className="text-3xl sm:text-5xl font-extrabold text-eco-forest tracking-tight">
                 EcoCampus Interactive Zone
@@ -147,7 +136,7 @@ export const Game: React.FC = () => {
                     </span>
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-eco-warm border border-emerald-900/10">
                       <CheckCircle2 className="w-3.5 h-3.5 text-eco-organic" />
-                      Mode Demo 30 Detik
+                      Semua Level Terbuka
                     </span>
                     <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-eco-warm border border-emerald-900/10">
                       <CheckCircle2 className="w-3.5 h-3.5 text-eco-organic" />

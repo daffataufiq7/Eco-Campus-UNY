@@ -1,27 +1,22 @@
 import React from 'react';
-import { Lock, CheckCircle2, Trophy, Clock, Heart } from 'lucide-react';
+import { CheckCircle2, Trophy, Clock, Heart } from 'lucide-react';
 import { GAME_LEVELS, LevelConfig } from '../../config/gameConfig';
 import { WASTE_CATEGORIES } from '../../config/siteConfig';
 
 interface LevelSelectorProps {
   selectedLevelId: number;
-  unlockedLevels: number[];
   highScores: Record<number, number>;
-  allowAllUnlocked: boolean; // True in Practice or Exhibition Demo mode
   onSelectLevel: (levelId: number) => void;
 }
 
 export const LevelSelector: React.FC<LevelSelectorProps> = ({
   selectedLevelId,
-  unlockedLevels,
   highScores,
-  allowAllUnlocked,
   onSelectLevel,
 }) => {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
       {GAME_LEVELS.map((level: LevelConfig) => {
-        const isUnlocked = allowAllUnlocked || unlockedLevels.includes(level.id);
         const isSelected = selectedLevelId === level.id;
         const bestScore = highScores[level.id] || 0;
 
@@ -29,14 +24,11 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
           <button
             key={level.id}
             type="button"
-            disabled={!isUnlocked}
-            onClick={() => isUnlocked && onSelectLevel(level.id)}
+            onClick={() => onSelectLevel(level.id)}
             className={`text-left rounded-3xl p-5 border-2 transition-all flex flex-col justify-between relative overflow-hidden ${
               isSelected
                 ? 'bg-eco-soft border-eco-forest shadow-eco-card ring-2 ring-eco-forest/20'
-                : isUnlocked
-                ? 'bg-white border-emerald-900/15 hover:border-eco-leaf hover:shadow-sm'
-                : 'bg-slate-50 border-slate-200 opacity-75 cursor-not-allowed'
+                : 'bg-white border-emerald-900/15 hover:border-eco-leaf hover:shadow-sm'
             }`}
           >
             <div>
@@ -52,17 +44,10 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
                 >
                   {level.difficultyLabel}
                 </span>
-                {isUnlocked ? (
-                  <span className="inline-flex items-center gap-1 text-xs font-extrabold text-eco-forest">
-                    <CheckCircle2 className="w-4 h-4 text-eco-organic" />
-                    {isSelected ? 'Terpilih' : 'Terbuka'}
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
-                    <Lock className="w-3.5 h-3.5" />
-                    Terkunci
-                  </span>
-                )}
+                <span className="inline-flex items-center gap-1 text-xs font-extrabold text-eco-forest">
+                  <CheckCircle2 className="w-4 h-4 text-eco-organic" />
+                  {isSelected ? 'Terpilih' : 'Terbuka'}
+                </span>
               </div>
 
               <h3 className="text-lg font-extrabold text-eco-forest leading-snug">
@@ -92,7 +77,7 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
               </div>
             </div>
 
-            <div className="mt-5 pt-3 border-t border-emerald-900/10 space-y-2">
+            <div className="mt-5 pt-3 border-t border-emerald-900/10">
               <div className="flex items-center justify-between text-xs text-eco-muted font-semibold">
                 <span className="inline-flex items-center gap-1">
                   <Clock className="w-3.5 h-3.5" />
@@ -107,12 +92,6 @@ export const LevelSelector: React.FC<LevelSelectorProps> = ({
                   Rekor: {bestScore}
                 </span>
               </div>
-
-              {!isUnlocked && (
-                <p className="text-[11px] text-amber-800 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200 font-medium">
-                  {level.unlockRequirementText}
-                </p>
-              )}
             </div>
           </button>
         );

@@ -442,7 +442,7 @@ export const Home: React.FC = () => {
               title: 'EcoGame',
               subtitle: 'Bermain sambil belajar memilah sampah.',
               detail:
-                'Game arcade 2D Catch the Waste dengan 3 level kampus, sistem combo, mode latihan, dan mode pameran.',
+                'Game arcade 2D Catch the Waste dengan 3 level kampus terbuka, sistem combo, mode latihan, dan EcoCampus Photo Booth.',
               to: '/game',
               icon: <Gamepad2 className="w-6 h-6" />,
               badge: 'Arcade 2D',
@@ -512,12 +512,12 @@ export const Home: React.FC = () => {
                   Mainkan Catch the Waste
                 </Button>
                 <Button
-                  to="/game?mode=demo"
+                  to="/game/photobooth"
                   variant="outline"
                   size="lg"
                   className="!bg-white/10 !text-white !border-white/30 hover:!bg-white/20"
                 >
-                  Coba Demo Cepat 30 Detik
+                  Coba EcoCampus Photo Booth
                 </Button>
               </div>
             </div>

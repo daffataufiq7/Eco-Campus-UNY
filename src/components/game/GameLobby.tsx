@@ -180,7 +180,7 @@ export const GameLobby: React.FC<GameLobbyProps> = ({
         </div>
       </div>
 
-      {/* Mode Selector: Normal vs Practice vs Exhibition Demo */}
+      {/* Mode Selector: Normal vs Practice */}
       <div className="bg-white rounded-3xl p-6 border border-emerald-900/10 shadow-eco-card space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -188,30 +188,24 @@ export const GameLobby: React.FC<GameLobbyProps> = ({
               1. Pilih Mode Permainan
             </h2>
             <p className="text-xs sm:text-sm text-eco-muted">
-              Gunakan Mode Normal untuk membuka level, Mode Latihan untuk belajar tanpa batas nyawa, atau Mode Pameran 30 detik.
+              Pilih Mode Arcade Normal dengan 5 nyawa atau Mode Latihan tanpa kehilangan nyawa. Semua level sudah terbuka!
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[
             {
               id: 'normal' as GameMode,
               title: 'Mode Arcade Normal',
               badge: 'Utama',
-              desc: 'Mainkan ronde penuh (60–75 detik) dengan 5 nyawa. Raih akurasi ≥ 60% untuk membuka level berikutnya.',
+              desc: 'Mainkan ronde penuh (60–75 detik) dengan 5 nyawa. Kumpulkan skor tertinggi dan raih semua lencana pencapaian.',
             },
             {
               id: 'practice' as GameMode,
               title: 'Mode Latihan (Bebas Tekanan)',
               badge: 'Edukasi',
-              desc: 'Tanpa kehilangan nyawa & semua level terbuka. Cocok untuk mempelajari klasifikasi setiap jenis sampah.',
-            },
-            {
-              id: 'demo' as GameMode,
-              title: 'Mode Demo Pameran (30 Detik)',
-              badge: 'Pameran UNY',
-              desc: 'Ronde kilat 30 detik dengan semua level terbuka, dirancang khusus untuk demonstrasi langsung di pameran proyek.',
+              desc: 'Tanpa kehilangan nyawa agar kamu bisa belajar klasifikasi setiap jenis sampah dengan santai.',
             },
           ].map((m) => {
             const isSelected = gameMode === m.id;
@@ -258,19 +252,15 @@ export const GameLobby: React.FC<GameLobbyProps> = ({
               Setiap latar terinspirasi dari titik observasi proyek EcoCampus (ilustrasi artistik).
             </p>
           </div>
-          {gameMode !== 'normal' && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">
-              <ShieldCheck className="w-4 h-4" />
-              Semua Level Terbuka pada Mode Ini
-            </span>
-          )}
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-eco-soft text-eco-forest border border-eco-leaf/30 self-start sm:self-auto">
+            <ShieldCheck className="w-4 h-4 text-eco-organic" />
+            Semua 3 Level Terbuka
+          </span>
         </div>
 
         <LevelSelector
           selectedLevelId={selectedLevelId}
-          unlockedLevels={progress.unlockedLevels}
           highScores={progress.highScores}
-          allowAllUnlocked={gameMode === 'practice' || gameMode === 'demo'}
           onSelectLevel={onSelectLevel}
         />
       </div>

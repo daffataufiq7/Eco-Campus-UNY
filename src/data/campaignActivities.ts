@@ -132,7 +132,7 @@ export const PROJECT_TIMELINE: TimelinePhase[] = [
     summary:
       'Penyajian hasil proyek pembelajaran berbasis SDGs melalui demonstrasi website, dashboard riset, dan mode cepat game arcade.',
     verifiedActivities: [
-      { text: 'Penyediaan Mode Pameran 30 detik pada permainan Catch the Waste', isConfirmed: true },
+      { text: 'Penyediaan 3 level terbuka Catch the Waste & EcoCampus Photo Booth', isConfirmed: true },
       { text: 'Pelaksanaan presentasi akhir & publikasi berita kegiatan', isConfirmed: false },
     ],
   },

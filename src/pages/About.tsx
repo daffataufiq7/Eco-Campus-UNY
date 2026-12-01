@@ -47,7 +47,7 @@ const TANGIBLE_OUTPUTS = [
   {
     name: 'Game Arcade Edukasi 2D "Catch the Waste"',
     status: 'completed',
-    statusText: 'Selesai (3 Level + Mode Demo)',
+    statusText: 'Selesai (3 Level Terbuka + Mode Latihan)',
   },
   {
     name: 'Dashboard Transparansi Data Penelitian (EcoInsights)',

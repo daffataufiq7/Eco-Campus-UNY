@@ -47,11 +47,7 @@ export const GameResult: React.FC<GameResultProps> = ({
   };
 
   const hasNextLevel = result.levelId < 3;
-  const canProceedToNextLevel =
-    hasNextLevel &&
-    (result.unlockedNextLevel ||
-      result.mode === 'practice' ||
-      result.mode === 'demo');
+  const canProceedToNextLevel = hasNextLevel;
 
   return (
     <div className="space-y-8 max-w-4xl mx-auto">
@@ -81,8 +77,8 @@ export const GameResult: React.FC<GameResultProps> = ({
                 : 'Nyawa Habis — Jangan Menyerah!'}
             </h2>
             <p className="text-sm text-emerald-100 max-w-xl">
-              {result.unlockedNextLevel && result.levelId < 3
-                ? `Selamat! Kamu mencapai akurasi ${result.classificationAccuracy}% dan membuka Level ${
+              {result.completedSuccessfully && result.levelId < 3
+                ? `Hebat! Kamu meraih akurasi klasifikasi ${result.classificationAccuracy}%. Yuk lanjut tantang dirimu di Level ${
                     result.levelId + 1
                   }!`
                 : 'Tinjau hasil pemilahanmu di bawah ini untuk meningkatkan akurasi pada ronde berikutnya.'}

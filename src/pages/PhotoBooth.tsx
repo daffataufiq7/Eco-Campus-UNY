@@ -93,7 +93,7 @@ export const PhotoBooth: React.FC = () => {
               ) : (
                 <>
                   <Maximize2 className="w-3.5 h-3.5" />
-                  <span>Mode Layar Penuh Pameran</span>
+                  <span>Mode Layar Penuh</span>
                 </>
               )}
             </button>

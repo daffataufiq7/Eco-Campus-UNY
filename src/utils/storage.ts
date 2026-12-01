@@ -13,7 +13,7 @@ export interface StoredGameProgress {
 export const DEFAULT_GAME_PROGRESS: StoredGameProgress = {
   version: 1,
   highScores: { 1: 0, 2: 0, 3: 0 },
-  unlockedLevels: [1],
+  unlockedLevels: [1, 2, 3],
   achievements: [],
   totalSessionsPlayed: 0,
   bestCombo: 0,
@@ -35,9 +35,7 @@ export function loadGameProgress(): StoredGameProgress {
         2: Number(parsed.highScores?.[2]) || 0,
         3: Number(parsed.highScores?.[3]) || 0,
       },
-      unlockedLevels: Array.isArray(parsed.unlockedLevels)
-        ? Array.from(new Set([1, ...parsed.unlockedLevels.map(Number)]))
-        : [1],
+      unlockedLevels: [1, 2, 3],
       achievements: Array.isArray(parsed.achievements)
         ? parsed.achievements.filter((a: unknown) => typeof a === 'string')
         : [],
