@@ -176,11 +176,10 @@ export const Home: React.FC = () => {
                             key={cat.id}
                             type="button"
                             onClick={() => setActiveBinPreview(cat.id)}
-                            className={`px-2.5 py-2 sm:py-1.5 rounded-xl text-[11px] font-extrabold transition-all border touch-manipulation ${
-                              isSelected
+                            className={`px-2.5 py-2 sm:py-1.5 rounded-xl text-[11px] font-extrabold transition-all border touch-manipulation ${isSelected
                                 ? 'text-white shadow-sm scale-[1.02]'
                                 : 'bg-white hover:opacity-90'
-                            }`}
+                              }`}
                             style={{
                               backgroundColor: isSelected ? cat.color : cat.bgLight,
                               borderColor: cat.color,
@@ -610,7 +609,7 @@ export const Home: React.FC = () => {
             <div className="rounded-3xl border border-emerald-900/10 bg-white p-5 flex flex-col justify-between shadow-eco-card">
               <div>
                 <span className="text-xs font-extrabold uppercase tracking-wider text-eco-secondary">
-                  2. Video Edukasi Singkat
+                  2. Dua Video Edukasi Kampanye
                 </span>
                 <h3 className="text-lg font-extrabold text-eco-forest mt-1">
                   Gerakan Pemilahan Sampah Mahasiswa

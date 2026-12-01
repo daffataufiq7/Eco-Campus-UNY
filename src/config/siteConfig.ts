@@ -1,3 +1,13 @@
+export interface CampaignVideoItem {
+  id: string;
+  number: number;
+  title: string;
+  subtitle: string;
+  duration: string;
+  src: string;
+  description: string;
+}
+
 export interface SiteConfig {
   projectName: string;
   academicTitle: string;
@@ -37,6 +47,7 @@ export interface SiteConfig {
     posterImage: string;
     designShowcaseImage: string;
     campaignVideoLocal: string;
+    campaignVideos: CampaignVideoItem[];
     campaignVideoYoutubeUrl: string | null;
     videoThumbnail: string;
   };
@@ -88,7 +99,29 @@ export const siteConfig: SiteConfig = {
   assets: {
     posterImage: '/assets/campaign/poster-ecocampus.jpg',
     designShowcaseImage: '/assets/campaign/design-showcase.png',
-    campaignVideoLocal: '/assets/campaign/video-kampanye.mp4',
+    campaignVideoLocal: '/assets/campaign/video-kampanye-1.mp4',
+    campaignVideos: [
+      {
+        id: 'video-1',
+        number: 1,
+        title: 'Video Edukasi EcoCampus — Bagian 1',
+        subtitle: 'Pengenalan Gerakan Pemilahan Sampah Mahasiswa',
+        duration: '00:54',
+        src: '/assets/campaign/video-kampanye-1.mp4',
+        description:
+          'Video edukasi bagian pertama yang memperkenalkan pentingnya menjaga kebersihan lingkungan kampus serta mengajak mahasiswa mulai memilah sampah sejak dari sumbernya.',
+      },
+      {
+        id: 'video-2',
+        number: 2,
+        title: 'Video Edukasi EcoCampus — Bagian 2',
+        subtitle: 'Aksi Nyata & Praktik Pemilahan Sampah di Kampus',
+        duration: '01:40',
+        src: '/assets/campaign/video-kampanye-2.mp4',
+        description:
+          'Video edukasi bagian kedua yang menampilkan lanjutan kampanye pemilahan sampah dan langkah sederhana Kenali, Pilah, dan Buang di lingkungan kampus.',
+      },
+    ],
     campaignVideoYoutubeUrl: null, // Opsional: isi URL embed YouTube jika tersedia
     videoThumbnail: '/assets/campaign/video-thumbnail.svg',
   },
