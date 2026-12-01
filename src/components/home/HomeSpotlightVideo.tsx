@@ -81,7 +81,7 @@ export const HomeSpotlightVideo: React.FC = () => {
                       isPlaying ? 'bg-eco-lime animate-pulse' : 'bg-amber-400'
                     }`}
                   />
-                  EcoCampus Reel • 00:19
+                  EcoCampus Reel • 00:17
                 </span>
               </div>
 
@@ -102,7 +102,7 @@ export const HomeSpotlightVideo: React.FC = () => {
                     if (!showNativeControls) togglePlay();
                   }}
                   className="w-full h-full object-cover cursor-pointer"
-                  aria-label="Video Sorotan Singkat EcoCampus (19 detik)"
+                  aria-label="Video Sorotan Singkat EcoCampus (17 detik)"
                 />
 
                 {/* Bottom Floating Controls (when native controls hidden) */}
@@ -180,7 +180,7 @@ export const HomeSpotlightVideo: React.FC = () => {
 
             <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
               Aksi Nyata Mahasiswa dalam{' '}
-              <span className="text-eco-lime">19 Detik</span> untuk Kampus Bersih.
+              <span className="text-eco-lime">17 Detik</span> untuk Kampus Bersih.
             </h2>
 
             <p className="text-sm sm:text-base text-emerald-100/95 leading-relaxed max-w-2xl">
