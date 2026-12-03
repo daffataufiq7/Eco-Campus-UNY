@@ -229,9 +229,9 @@ export const Home: React.FC = () => {
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           <StatCard
-            value={31}
-            label="Respons Survei Terkumpul"
-            sublabel="Total formulir masuk (mencakup 25 respons di titik proyek / 21 individu unik)"
+            value={68}
+            label="Total Respons Survei"
+            sublabel="31 respons Survei Before (25 di titik proyek) & 37 respons Survei After"
             icon={<BarChart3 className="w-6 h-6" />}
           />
           <StatCard
@@ -264,16 +264,16 @@ export const Home: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-7 space-y-5">
               <SectionHeading
-                badge="Temuan Riset Mahasiswa"
-                title="Sudah Tahu, tetapi Belum Terbiasa."
+                badge="Temuan Riset Mahasiswa (Before → After)"
+                title="Dari Tahu Menjadi Lebih Terbiasa."
               />
               <p className="text-base sm:text-lg text-eco-text/90 leading-relaxed">
-                Pengetahuan dasar tentang jenis sampah sudah cukup baik pada respons yang dianalisis. Namun, kebiasaan memilah sampah belum konsisten. Kejelasan label dan ketersediaan fasilitas menjadi bagian penting dalam mendorong praktik pemilahan.
+                Pada survei awal, pengetahuan dasar tentang jenis sampah sudah tinggi (99%), namun kebiasaan memilah belum konsisten (44%). Setelah edukasi poster, video, dan website, proporsi yang melaporkan sering atau selalu memilah meningkat menjadi 81%—meski kendala label pudar dan kapasitas tempat sampah tetap perlu pembenahan bersama.
               </p>
               <div className="p-4 rounded-2xl bg-eco-soft/70 border border-eco-leaf/30 text-xs sm:text-sm text-eco-forest flex items-start gap-3">
                 <AlertCircle className="w-5 h-5 text-eco-secondary shrink-0 mt-0.5" />
                 <div>
-                  <strong>Catatan Metodologi:</strong> Kedua angka di samping merupakan <strong>dua indikator yang berbeda</strong> dari 25 respons terpilih pada titik lokasi proyek (periode survei {siteConfig.surveys.surveyPeriod}).
+                  <strong>Catatan Metodologi:</strong> Survei Before ({siteConfig.surveys.surveyPeriod}, N = 25) dan Survei After ({siteConfig.surveys.afterSurveyPeriod}, N = 37) merupakan <strong>perbandingan sebaran kelompok (unmatched)</strong> berbasis laporan diri (self-reported).
                 </div>
               </div>
               <div className="pt-2">
@@ -290,36 +290,36 @@ export const Home: React.FC = () => {
             {/* Two Indicator Comparison Cards */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
               <div className="p-6 rounded-2xl bg-eco-soft border border-eco-organic/30">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-eco-forest bg-white px-3 py-1 rounded-full border border-eco-organic/20">
                     Indikator 1 • Pengetahuan Dasar
                   </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-eco-forest">
-                    99%
+                  <span className="text-2xl sm:text-3xl font-extrabold text-eco-forest">
+                    99% → 100%
                   </span>
                 </div>
                 <h3 className="font-bold text-eco-forest mt-3 text-base">
-                  Jawaban Identifikasi Dasar Benar
+                  Jawaban Identifikasi Dasar Benar (Before → After)
                 </h3>
                 <p className="text-xs text-eco-muted mt-1 leading-relaxed">
-                  99 dari 100 butir jawaban benar pada 4 pertanyaan identifikasi dasar sampah organik vs nonorganik (25 respons terpilih).
+                  99/100 benar pada Survei Before (N = 25) dan meningkat menjadi 148/148 (100%) pada Survei After (N = 37).
                 </p>
               </div>
 
               <div className="p-6 rounded-2xl bg-amber-50/80 border border-amber-300/60">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-amber-900 bg-white px-3 py-1 rounded-full border border-amber-300">
                     Indikator 2 • Kebiasaan Memilah
                   </span>
-                  <span className="text-3xl sm:text-4xl font-extrabold text-amber-800">
-                    44%
+                  <span className="text-2xl sm:text-3xl font-extrabold text-eco-forest">
+                    44% → 81%
                   </span>
                 </div>
                 <h3 className="font-bold text-amber-950 mt-3 text-base">
-                  Melaporkan Sering atau Selalu Memilah
+                  Melaporkan Sering atau Selalu Memilah (+37 Poin Persen)
                 </h3>
                 <p className="text-xs text-amber-900/80 mt-1 leading-relaxed">
-                  11 dari 25 respons terpilih (3 Selalu + 8 Sering) melaporkan rutin memilah sampah, sementara 56% lainnya masih kadang-kadang, jarang, atau tidak pernah.
+                  Naik dari 11/25 (44%) pada Survei Before menjadi 30/37 (81%) pada Survei After, namun kendala fisik (label pudar 27% &amp; tempat sampah penuh 19%) masih perlu perhatian.
                 </p>
               </div>
             </div>

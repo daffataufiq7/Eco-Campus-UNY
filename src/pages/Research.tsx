@@ -17,6 +17,7 @@ import { ImprovementChart } from '../components/research/ImprovementChart';
 import { KnowledgeResults } from '../components/research/KnowledgeResults';
 import { BeforeAfterComparison } from '../components/research/BeforeAfterComparison';
 import { SURVEY_BEFORE_DATA } from '../data/surveyBefore';
+import { SURVEY_AFTER_DATA } from '../data/surveyAfter';
 import { siteConfig } from '../config/siteConfig';
 
 type SurveyTab = 'before' | 'after' | 'comparison';
@@ -50,9 +51,9 @@ export const Research: React.FC = () => {
               className="w-full sm:w-auto grid grid-cols-3 sm:inline-flex p-1.5 rounded-2xl bg-white border border-emerald-900/15 shadow-sm self-start lg:self-auto"
             >
               {[
-                { id: 'before' as SurveyTab, label: 'Survei Before' },
-                { id: 'after' as SurveyTab, label: 'Survei After' },
-                { id: 'comparison' as SurveyTab, label: 'Perbandingan' },
+                { id: 'before' as SurveyTab, label: 'Survei Before (N=25)', shortLabel: 'Before' },
+                { id: 'after' as SurveyTab, label: 'Survei After (N=37)', shortLabel: 'After' },
+                { id: 'comparison' as SurveyTab, label: 'Perbandingan', shortLabel: 'Bandingkan' },
               ].map((tab) => {
                 const isActive = activeTab === tab.id;
                 return (
@@ -68,7 +69,8 @@ export const Research: React.FC = () => {
                         : 'text-eco-text hover:bg-eco-soft/60'
                     }`}
                   >
-                    {tab.label}
+                    <span className="hidden sm:inline">{tab.label}</span>
+                    <span className="sm:hidden">{tab.shortLabel}</span>
                   </button>
                 );
               })}
@@ -149,6 +151,8 @@ export const Research: React.FC = () => {
           <BeforeAfterComparison
             mode={activeTab}
             onSwitchToBefore={() => setActiveTab('before')}
+            onSwitchToAfter={() => setActiveTab('after')}
+            onSwitchToComparison={() => setActiveTab('comparison')}
           />
         )}
 
@@ -231,7 +235,10 @@ export const Research: React.FC = () => {
           {methodologyExpanded && (
             <div className="p-6 sm:p-8 space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {SURVEY_BEFORE_DATA.methodologyAndLimitations.map((item) => (
+                {[
+                  ...SURVEY_BEFORE_DATA.methodologyAndLimitations,
+                  ...SURVEY_AFTER_DATA.afterLimitations,
+                ].map((item) => (
                   <div
                     key={item.title}
                     className="p-4 rounded-2xl bg-eco-warm border border-emerald-900/10 space-y-1.5"

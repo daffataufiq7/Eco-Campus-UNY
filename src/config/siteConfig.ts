@@ -42,6 +42,7 @@ export interface SiteConfig {
     beforeUrl: string;
     afterUrl: string | null; // null if not yet available
     surveyPeriod: string;
+    afterSurveyPeriod: string;
   };
   assets: {
     posterImage: string;
@@ -94,8 +95,10 @@ export const siteConfig: SiteConfig = {
   },
   surveys: {
     beforeUrl: 'https://forms.gle/Aub2oxuyTvAUwhLQ9',
-    afterUrl: null, // Isi URL Google Form survei pasca-kegiatan ketika sudah tersedia
+    afterUrl:
+      'https://docs.google.com/forms/d/e/1FAIpQLSeIOqs8xfdjiBYjTqDLFYWpY5TqCUUXkOiHW-yBPqPgNh4Y6g/viewform',
     surveyPeriod: '30 Oktober – 2 November 2026',
+    afterSurveyPeriod: '1–3 Desember 2026',
   },
   assets: {
     posterImage: '/assets/campaign/poster-ecocampus.jpg',

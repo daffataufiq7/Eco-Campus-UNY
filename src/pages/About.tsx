@@ -12,7 +12,11 @@ import { PageLayout } from '../components/layout/PageLayout';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { TeamCard } from '../components/about/TeamCard';
 import { SDGCard } from '../components/about/SDGCard';
-import { TEAM_MEMBERS } from '../data/teamMembers';
+import {
+  TEAM_MEMBERS,
+  TEAM_DIVISIONS,
+  TEAM_COLLABORATION_NOTE,
+} from '../data/teamMembers';
 import { siteConfig } from '../config/siteConfig';
 
 const PROJECT_OBJECTIVES = [
@@ -52,7 +56,7 @@ const TANGIBLE_OUTPUTS = [
   {
     name: 'Dashboard Transparansi Data Penelitian (EcoInsights)',
     status: 'completed',
-    statusText: 'Selesai (Survei Before N=31 / 25)',
+    statusText: 'Selesai (Before N=25 & After N=37)',
   },
   {
     name: 'Draft Artikel Berita Proyek',
@@ -61,8 +65,8 @@ const TANGIBLE_OUTPUTS = [
   },
   {
     name: 'Dokumentasi Foto & Evaluasi Pasca-Kegiatan (After Survey)',
-    status: 'planned',
-    statusText: 'Tahap Verifikasi & Pengumpulan Lanjutan',
+    status: 'completed',
+    statusText: 'Terlaksana (3 Foto & 37 Respons After)',
   },
 ];
 
@@ -103,7 +107,7 @@ const SUSTAINABILITY_PLANS = [
   {
     title: 'Pengumpulan Data Evaluasi Lanjutan',
     detail:
-      'Melaksanakan survei evaluasi pasca-kegiatan secara terstruktur untuk memahami perubahan kebiasaan pemilahan.',
+      'Melaksanakan evaluasi berkala dengan metode pencocokan responden (matched respondents) dan observasi fisik tempat sampah untuk melengkapi hasil Survei After awal.',
   },
 ];
 
@@ -216,6 +220,37 @@ export const About: React.FC = () => {
               <ShieldCheck className="w-4 h-4 text-eco-secondary" />
               <span>NIM Disensor untuk Privasi Publik</span>
             </span>
+          </div>
+
+          <div className="bg-eco-soft/70 border border-eco-leaf/30 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-eco-forest leading-relaxed">
+            <strong className="font-extrabold">Prinsip Kolaborasi Tim:</strong>{' '}
+            {TEAM_COLLABORATION_NOTE}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {TEAM_DIVISIONS.map((div) => (
+              <div
+                key={div.code}
+                className="bg-white rounded-2xl p-4 sm:p-5 border border-emerald-900/10 shadow-sm space-y-2 flex flex-col justify-between"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center gap-2">
+                    <span className="w-6 h-6 rounded-lg bg-eco-forest text-eco-lime text-xs font-extrabold flex items-center justify-center uppercase shrink-0">
+                      {div.code}
+                    </span>
+                    <h3 className="font-extrabold text-eco-forest text-sm">
+                      {div.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-eco-muted leading-relaxed">
+                    {div.summary}
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-slate-100 text-[11px] font-bold text-eco-secondary">
+                  {div.members.join(' • ')}
+                </div>
+              </div>
+            ))}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">

@@ -114,13 +114,13 @@ export const PROJECT_TIMELINE: TimelinePhase[] = [
     id: 'phase-4',
     phaseNumber: 4,
     title: 'Pemantauan dan Refleksi',
-    status: 'in_progress',
-    statusLabel: 'Tahap Berjalan / Rencana Evaluasi',
+    status: 'completed',
+    statusLabel: 'Terlaksana',
     summary:
-      'Pemantauan kondisi media kampanye serta penyiapan evaluasi pasca-kegiatan untuk melihat respons mahasiswa.',
+      'Pemantauan media kampanye serta pelaksanaan survei evaluasi pasca-kegiatan (After Survey) dan perbandingan sebaran jawaban Before vs After.',
     verifiedActivities: [
       { text: 'Refleksi temuan survei awal dan keterbatasan metodologi', isConfirmed: true },
-      { text: 'Pengumpulan data survei evaluasi pasca-kegiatan (After Survey)', isConfirmed: false },
+      { text: 'Pelaksanaan survei evaluasi pasca-kegiatan (1–3 Desember 2026, 37 respons valid)', isConfirmed: true },
     ],
   },
   {
