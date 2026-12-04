@@ -16,6 +16,7 @@ export const CampaignVideo: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const [videoLoadError, setVideoLoadError] = useState(false);
   const [videoEnded, setVideoEnded] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const youtubeUrl = siteConfig.assets.campaignVideoYoutubeUrl;
@@ -141,19 +142,26 @@ export const CampaignVideo: React.FC = () => {
         ) : !videoLoadError ? (
           <>
             <video
-              key={activeVideo.id}
+              key={`${activeVideo.id}-${retryKey}`}
               ref={videoRef}
+              src={activeVideo.src}
               controls
               playsInline
               preload="metadata"
               poster={siteConfig.assets.videoThumbnail}
-              onError={() => setVideoLoadError(true)}
+              onError={(e) => {
+                const errCode = e.currentTarget.error?.code;
+                // Abaikan error sementara akibat navigasi/abort (code 1)
+                if (errCode !== 1) {
+                  setVideoLoadError(true);
+                }
+              }}
+              onLoadedData={() => setVideoLoadError(false)}
               onEnded={() => setVideoEnded(true)}
               onPlay={() => setVideoEnded(false)}
               className="w-full h-full object-contain bg-slate-950"
               aria-label={activeVideo.title}
             >
-              <source src={activeVideo.src} type="video/mp4" />
               Browser Anda tidak mendukung pemutar video HTML5.
             </video>
 
@@ -232,12 +240,34 @@ export const CampaignVideo: React.FC = () => {
                 Video Tidak Dapat Dimuat
               </h3>
               <p className="text-xs sm:text-sm text-emerald-100 leading-relaxed">
-                Pastikan berkas video tersedia pada{' '}
+                Koneksi sempat terganggu saat memuat{' '}
                 <code className="bg-white/15 px-1.5 py-0.5 rounded text-eco-lime">
                   {activeVideo.src}
                 </code>
-                .
+                . Silakan muat ulang atau buka video langsung di tab baru.
               </p>
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setVideoLoadError(false);
+                    setRetryKey((k) => k + 1);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-eco-lime text-eco-forest font-extrabold text-xs hover:bg-[#72b512] transition-colors"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Coba Muat Ulang</span>
+                </button>
+                <a
+                  href={activeVideo.src}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 font-extrabold text-xs transition-colors"
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" />
+                  <span>Buka Video Langsung</span>
+                </a>
+              </div>
             </div>
           </div>
         )}
