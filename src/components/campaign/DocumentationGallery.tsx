@@ -15,10 +15,10 @@ export const DocumentationGallery: React.FC = () => {
             C. Dokumentasi Implementasi Lapangan
           </span>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-eco-forest mt-1">
-            Pemasangan Poster pada 3 Papan Informasi Kampus
+            Pemasangan Poster pada 4 Papan Informasi Kampus
           </h2>
           <p className="text-sm text-eco-muted mt-1">
-            Dokumentasi pemasangan fisik poster edukasi EcoCampus pada tiga papan informasi di lingkungan kampus.
+            Dokumentasi pemasangan fisik poster edukasi EcoCampus pada empat papan informasi di lingkungan kampus (DPTEI, DPTSP, Taman Media, dan Gedung RE DPTEI).
           </p>
         </div>
       </div>
@@ -27,12 +27,12 @@ export const DocumentationGallery: React.FC = () => {
       <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 flex items-start gap-3">
         <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
         <div>
-          <strong>Komitmen Keaslian Dokumentasi:</strong> Sesuai standar integritas akademik, kami tidak menggunakan foto hasil rekayasa AI sebagai bukti implementasi lapangan dan tidak mengarang tanggal pemasangan. Nama pasti ketiga papan informasi dan foto dokumentasi asli dikelola secara terpusat di{' '}
+          <strong>Komitmen Keaslian Dokumentasi:</strong> Sesuai standar integritas akademik, kami tidak menggunakan foto hasil rekayasa AI sebagai bukti implementasi lapangan dan tidak mengarang tanggal pemasangan. Nama pasti keempat papan informasi dan foto dokumentasi asli dikelola secara terpusat di{' '}
           <code>src/data/campaignActivities.ts</code>.
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {INSTALLATION_DOCS.map((doc) => {
           const hasPhoto = doc.isPhotoAvailable && !failedImages[doc.id];
 

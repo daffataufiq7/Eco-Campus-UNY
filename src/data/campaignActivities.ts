@@ -67,6 +67,19 @@ export const INSTALLATION_DOCS: InstallationDocumentation[] = [
     verificationNote:
       'Dokumentasi terverifikasi: Papan Informasi Area Taman Media Fakultas Teknik UNY.',
   },
+  {
+    id: 'doc-4',
+    cardNumber: 4,
+    verifiedLocationName: 'Papan Informasi Gedung RE — Lingkup DPTEI FT UNY',
+    locationPlaceholderTitle: 'Papan Informasi Gedung RE — Lingkup DPTEI FT UNY',
+    installationDate: '4 Desember 2026',
+    activityDescription:
+      'Pemasangan tambahan poster kampanye cetak EcoCampus (edisi QR Code) pada papan informasi Gedung RE di lingkup Departemen Pendidikan Teknik Elektronika dan Informatika (DPTEI).',
+    photoPath: '/assets/campaign/dokumentasi-4.jpg',
+    isPhotoAvailable: true,
+    verificationNote:
+      'Dokumentasi terverifikasi: Papan Informasi Gedung RE Lingkup DPTEI.',
+  },
 ];
 
 export const PROJECT_TIMELINE: TimelinePhase[] = [
@@ -104,9 +117,9 @@ export const PROJECT_TIMELINE: TimelinePhase[] = [
     status: 'completed',
     statusLabel: 'Terlaksana',
     summary:
-      'Pemasangan media kampanye fisik pada tiga papan informasi kampus serta pengembangan platform edukasi digital interaktif.',
+      'Pemasangan media kampanye fisik pada empat papan informasi kampus serta pengembangan platform edukasi digital interaktif.',
     verifiedActivities: [
-      { text: 'Pemasangan poster pada 3 papan informasi kampus (23 November 2026)', isConfirmed: true },
+      { text: 'Pemasangan poster pada 4 papan informasi kampus (DPTEI, DPTSP, Taman Media, dan Gedung RE DPTEI)', isConfirmed: true },
       { text: 'Pengembangan platform web interaktif EcoCampus & game Catch the Waste', isConfirmed: true },
     ],
   },
@@ -149,7 +162,7 @@ export const DRAFT_NEWS_ARTICLE = {
   paragraphs: [
     'Mahasiswa Program Studi Teknologi Informasi, Fakultas Teknik Universitas Negeri Yogyakarta, mengembangkan EcoCampus sebagai proyek pembelajaran berbasis Sustainable Development Goals.',
     'Kegiatan diawali melalui observasi dan kuesioner mengenai kebiasaan serta pengetahuan pemilahan sampah. Hasil survei menjadi dasar pengembangan media edukasi dan kampanye lingkungan.',
-    'Kelompok telah menghasilkan poster edukasi yang dipasang pada tiga papan informasi kampus serta video singkat mengenai pentingnya membuang dan memilah sampah dengan benar.',
+    'Kelompok telah menghasilkan poster edukasi yang dipasang pada empat papan informasi kampus serta video singkat mengenai pentingnya membuang dan memilah sampah dengan benar.',
     'EcoCampus dikembangkan lebih lanjut sebagai platform digital yang mengintegrasikan materi edukasi, hasil penelitian, dokumentasi kampanye, dan permainan interaktif Catch the Waste.',
     'Melalui kegiatan tersebut, kelompok berharap dapat mendukung pembiasaan pengelolaan sampah yang lebih bertanggung jawab di lingkungan kampus.',
   ],

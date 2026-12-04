@@ -31,12 +31,12 @@ const TANGIBLE_OUTPUTS = [
   {
     name: 'Poster Edukasi Kampanye (Cetak & Digital)',
     status: 'completed',
-    statusText: 'Selesai & Terpasang di 3 Titik',
+    statusText: 'Selesai & Terpasang di 4 Titik',
   },
   {
     name: 'Kampanye Kesadaran Lingkungan di Papan Informasi Kampus',
     status: 'completed',
-    statusText: 'Terlaksana pada 3 Papan Informasi',
+    statusText: 'Terlaksana pada 4 Papan Informasi',
   },
   {
     name: 'Video Singkat Kampanye Pemilahan Sampah',
@@ -66,7 +66,7 @@ const TANGIBLE_OUTPUTS = [
   {
     name: 'Dokumentasi Foto & Evaluasi Pasca-Kegiatan (After Survey)',
     status: 'completed',
-    statusText: 'Terlaksana (3 Foto & 37 Respons After)',
+    statusText: 'Terlaksana (4 Foto & 37 Respons After)',
   },
 ];
 

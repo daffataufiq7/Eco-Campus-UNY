@@ -235,7 +235,7 @@ export const Home: React.FC = () => {
             icon={<BarChart3 className="w-6 h-6" />}
           />
           <StatCard
-            value={3}
+            value={4}
             label="Titik Pemasangan Poster"
             sublabel="Papan informasi kampus yang telah dipasang poster edukasi cetak"
             icon={<MapPin className="w-6 h-6" />}
@@ -451,7 +451,7 @@ export const Home: React.FC = () => {
               title: 'EcoCampaign',
               subtitle: 'Lihat aksi nyata kelompok EcoCampus.',
               detail:
-                'Poster kampanye asli, pemutar video edukasi, dokumentasi 3 papan informasi, dan draft berita proyek.',
+                'Poster kampanye asli, pemutar video edukasi, dokumentasi 4 papan informasi, dan draft berita proyek.',
               to: '/kampanye',
               icon: <Megaphone className="w-6 h-6" />,
               badge: 'Aksi Nyata',
@@ -573,7 +573,7 @@ export const Home: React.FC = () => {
             <SectionHeading
               badge="Kampanye Lapangan & Media"
               title="Integrasi Kampanye Fisik dan Digital"
-              subtitle="Dari pemasangan poster pada tiga papan informasi kampus dan pembuatan video singkat hingga platform pembelajaran interaktif."
+              subtitle="Dari pemasangan poster pada empat papan informasi kampus dan pembuatan video singkat hingga platform pembelajaran interaktif."
             />
             <Button
               to="/kampanye"
@@ -605,7 +605,7 @@ export const Home: React.FC = () => {
                 </div>
               </div>
               <p className="text-xs text-eco-muted mt-4 leading-relaxed">
-                Dirancang dan dicetak oleh Kelompok 3, kemudian dipasang pada tiga papan informasi di lingkungan kampus.
+                Dirancang dan dicetak oleh Kelompok 3, kemudian dipasang pada empat papan informasi di lingkungan kampus.
               </p>
             </div>
 
@@ -647,31 +647,37 @@ export const Home: React.FC = () => {
                   3. Dokumentasi Implementasi
                 </span>
                 <h3 className="text-lg font-extrabold text-eco-forest mt-1">
-                  Pemasangan di 3 Papan Informasi Kampus
+                  Pemasangan di 4 Papan Informasi Kampus
                 </h3>
-                <div className="mt-4 rounded-2xl overflow-hidden border border-emerald-900/10 bg-eco-soft/50 p-3 grid grid-cols-3 gap-2">
+                <div className="mt-4 rounded-2xl overflow-hidden border border-emerald-900/10 bg-eco-soft/50 p-2.5 grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <img
                     src="/assets/campaign/dokumentasi-1.jpg"
                     alt="Dokumentasi Pemasangan Poster DPTEI"
-                    className="w-full h-44 object-cover rounded-xl"
+                    className="w-full h-36 sm:h-44 object-cover rounded-xl"
                     loading="lazy"
                   />
                   <img
                     src="/assets/campaign/dokumentasi-2.jpg"
                     alt="Dokumentasi Pemasangan Poster DPTSP"
-                    className="w-full h-44 object-cover rounded-xl"
+                    className="w-full h-36 sm:h-44 object-cover rounded-xl"
                     loading="lazy"
                   />
                   <img
                     src="/assets/campaign/dokumentasi-3.jpg"
                     alt="Dokumentasi Pemasangan Poster Taman Media FT UNY"
-                    className="w-full h-44 object-cover rounded-xl"
+                    className="w-full h-36 sm:h-44 object-cover rounded-xl"
+                    loading="lazy"
+                  />
+                  <img
+                    src="/assets/campaign/dokumentasi-4.jpg"
+                    alt="Dokumentasi Pemasangan Poster Gedung RE DPTEI"
+                    className="w-full h-36 sm:h-44 object-cover rounded-xl"
                     loading="lazy"
                   />
                 </div>
               </div>
               <p className="text-xs text-eco-muted mt-4 leading-relaxed">
-                Dokumentasi pemasangan poster pada tiga papan informasi kampus dengan status verifikasi titik lokasi yang transparan.
+                Dokumentasi pemasangan poster pada empat papan informasi kampus (DPTEI, DPTSP, Taman Media, dan Gedung RE DPTEI) secara transparan.
               </p>
             </div>
           </div>
